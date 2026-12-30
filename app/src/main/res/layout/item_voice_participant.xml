@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="18dp">
+
+    <FrameLayout
+        android:layout_width="86dp"
+        android:layout_height="86dp">
+
+        <!-- Active Speaker Glow Ring or Inactive Subtle Ring -->
+        <View
+            android:id="@+id/viewVoiceRing"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_voice_inactive_ring" />
+
+        <!-- Circular Participant Avatar -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivVoiceParticipantAvatar"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_gravity="center"
+            android:background="@color/dark_toolbar_item_bg"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_avatar_placeholder"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.StudySync.Circle" />
+
+        <!-- Small Muted Badge (visible only when muted) -->
+        <FrameLayout
+            android:id="@+id/frameVoiceMutedBadge"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="2dp"
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/bg_circle_dark"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_gravity="center"
+                android:contentDescription="Muted"
+                android:src="@drawable/ic_mic_off" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Active Speaker Pill Badge -->
+    <TextView
+        android:id="@+id/tvActiveSpeakerPill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_voice_speaker_pill"
+        android:fontFamily="@font/inter"
+        android:includeFontPadding="false"
+        android:paddingStart="10dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="4dp"
+        android:text="Active Speaker"
+        android:textColor="@color/text_white"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Real Full Name -->
+    <TextView
+        android:id="@+id/tvVoiceParticipantName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/dark_text_primary"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

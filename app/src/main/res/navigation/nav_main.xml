@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.zaid.studysync.ui.home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_createRoom"
+            app:destination="@id/createRoomFragment" />
+        <action
+            android:id="@+id/action_home_to_joinRoom"
+            app:destination="@id/joinRoomFragment" />
+        <action
+            android:id="@+id/action_home_to_notifications"
+            app:destination="@id/notificationsFragment" />
+        <action
+            android:id="@+id/action_home_to_aiAssistant"
+            app:destination="@id/aiAssistantFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/roomsFragment"
+        android:name="com.zaid.studysync.ui.rooms.RoomsFragment"
+        android:label="Rooms"
+        tools:layout="@layout/fragment_rooms" />
+
+    <fragment
+        android:id="@+id/doubtTimelineFragment"
+        android:name="com.zaid.studysync.ui.timeline.DoubtTimelineFragment"
+        android:label="Timeline"
+        tools:layout="@layout/fragment_doubt_timeline">
+        <action
+            android:id="@+id/action_timeline_to_doubtDetail"
+            app:destination="@id/doubtDetailFragment" />
+        <action
+            android:id="@+id/action_timeline_to_aiAssistant"
+            app:destination="@id/aiAssistantFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/doubtDetailFragment"
+        android:name="com.zaid.studysync.ui.timeline.DoubtDetailFragment"
+        android:label="Doubt Detail"
+        tools:layout="@layout/fragment_doubt_detail" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.zaid.studysync.ui.profile.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profile_to_editProfile"
+            app:destination="@id/editProfileFragment" />
+        <action
+            android:id="@+id/action_profile_to_settings"
+            app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_profile_to_notes"
+            app:destination="@id/notesFragment" />
+        <action
+            android:id="@+id/action_profile_to_aiAssistant"
+            app:destination="@id/aiAssistantFragment" />
+        <action
+            android:id="@+id/action_profile_to_resources"
+            app:destination="@id/resourcesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.zaid.studysync.ui.profile.EditProfileFragment"
+        android:label="Edit Profile"
+        tools:layout="@layout/fragment_edit_profile" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.zaid.studysync.ui.profile.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settings_to_accountSecurity"
+            app:destination="@id/accountSecurityFragment" />
+        <action
+            android:id="@+id/action_settings_to_helpCenter"
+            app:destination="@id/helpCenterFragment" />
+        <action
+            android:id="@+id/action_settings_to_about"
+            app:destination="@id/aboutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountSecurityFragment"
+        android:name="com.zaid.studysync.ui.profile.AccountSecurityFragment"
+        android:label="Account Security"
+        tools:layout="@layout/fragment_account_security" />
+
+    <fragment
+        android:id="@+id/helpCenterFragment"
+        android:name="com.zaid.studysync.ui.profile.HelpCenterFragment"
+        android:label="Help Center"
+        tools:layout="@layout/fragment_help_center" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.zaid.studysync.ui.profile.AboutFragment"
+        android:label="About StudySync AI"
+        tools:layout="@layout/fragment_about" />
+
+    <fragment
+        android:id="@+id/notificationsFragment"
+        android:name="com.zaid.studysync.ui.notifications.NotificationsFragment"
+        android:label="Notifications"
+        tools:layout="@layout/fragment_notifications" />
+
+    <fragment
+        android:id="@+id/createRoomFragment"
+        android:name="com.zaid.studysync.ui.rooms.CreateRoomFragment"
+        android:label="Create Room"
+        tools:layout="@layout/fragment_create_room" />
+
+    <fragment
+        android:id="@+id/joinRoomFragment"
+        android:name="com.zaid.studysync.ui.rooms.JoinRoomFragment"
+        android:label="Join Room"
+        tools:layout="@layout/fragment_join_room" />
+
+    <fragment
+        android:id="@+id/aiAssistantFragment"
+        android:name="com.zaid.studysync.ui.ai.AiAssistantFragment"
+        android:label="StudySync AI"
+        tools:layout="@layout/fragment_ai_assistant" />
+
+    <fragment
+        android:id="@+id/resourcesFragment"
+        android:name="com.zaid.studysync.ui.ai.ResourcesFragment"
+        android:label="For You"
+        tools:layout="@layout/fragment_resources" />
+
+    <fragment
+        android:id="@+id/notesFragment"
+        android:name="com.zaid.studysync.ui.notes.NotesFragment"
+        android:label="My Notes"
+        tools:layout="@layout/fragment_notes">
+        <action
+            android:id="@+id/action_notes_to_noteDetail"
+            app:destination="@id/noteDetailFragment" />
+        <action
+            android:id="@+id/action_notes_to_noteEditor"
+            app:destination="@id/noteEditorFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/noteDetailFragment"
+        android:name="com.zaid.studysync.ui.notes.NoteDetailFragment"
+        android:label="Note Detail"
+        tools:layout="@layout/fragment_note_detail">
+        <action
+            android:id="@+id/action_noteDetail_to_noteEditor"
+            app:destination="@id/noteEditorFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/noteEditorFragment"
+        android:name="com.zaid.studysync.ui.notes.NoteEditorFragment"
+        android:label="Note Editor"
+        tools:layout="@layout/fragment_note_editor" />
+
+</navigation>

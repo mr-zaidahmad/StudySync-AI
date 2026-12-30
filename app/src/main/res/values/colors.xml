@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Colors -->
+    <color name="primary_indigo">#4F46E5</color>
+    <color name="primary_indigo_dark">#4338CA</color>
+    <color name="primary_indigo_light">#EEF2FF</color>
+    <color name="primary_indigo_soft">#E0E7FF</color>
+    <color name="secondary_emerald">#10B981</color>
+    <color name="secondary_emerald_light">#ECFDF5</color>
+    <color name="secondary_emerald_dark">#059669</color>
+    <color name="accent_violet">#8B5CF6</color>
+    <color name="accent_violet_light">#F3E8FF</color>
+    <color name="neutral_slate">#0F172A</color>
+
+    <!-- General UI Colors (Light Mode) -->
+    <color name="screen_background">#FFFFFF</color>
+    <color name="screen_background_subtle">#F8FAFC</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_border">#F1F5F9</color>
+    <color name="divider_color">#E2E8F0</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_body">#334155</color>
+    <color name="text_label">#475569</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_white_translucent">#E0E7FF</color>
+    <color name="emerald_text_translucent">#ECFDF5</color>
+
+    <!-- Input Fields -->
+    <color name="input_background">#F1F5F9</color>
+    <color name="input_border">#E2E8F0</color>
+    <color name="checkbox_border">#CBD5E1</color>
+    <color name="input_placeholder">#94A3B8</color>
+    <color name="input_icon">#94A3B8</color>
+
+    <!-- Buttons -->
+    <color name="button_secondary_bg">#F1F5F9</color>
+    <color name="button_secondary_text">#0F172A</color>
+    <color name="button_disabled_bg">#F1F5F9</color>
+    <color name="button_disabled_text">#94A3B8</color>
+
+    <!-- Badges & Status -->
+    <color name="badge_active_bg">#DCFCE7</color>
+    <color name="badge_active_text">#15803D</color>
+    <color name="badge_host_bg">#EDE9FE</color>
+    <color name="badge_host_text">#6D28D9</color>
+    <color name="badge_status_bg">#F1F5F9</color>
+    <color name="badge_status_text">#64748B</color>
+    <color name="status_online">#10B981</color>
+    <color name="status_offline">#CBD5E1</color>
+
+    <!-- Dark Theme (Live Session / Video Player) -->
+    <color name="dark_background">#0B1120</color>
+    <color name="dark_surface">#111827</color>
+    <color name="dark_card_bg">#161F30</color>
+    <color name="dark_card_border">#27354A</color>
+    <color name="dark_text_primary">#FFFFFF</color>
+    <color name="dark_text_secondary">#94A3B8</color>
+    <color name="dark_toolbar_item_bg">#1E293B</color>
+    <color name="dark_toolbar_leave_bg">#3D1A24</color>
+    <color name="dark_toolbar_leave_icon">#F43F5E</color>
+
+    <!-- Misc Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="danger_red">#EF4444</color>
+    <color name="danger_red_light">#FEF2F2</color>
+    <color name="warning_amber">#F59E0B</color>
+    <color name="warning_amber_light">#FEF3C7</color>
+
+    <!-- Adaptive Surface & Tint Tokens -->
+    <color name="primary_indigo_text_accent">#4F46E5</color>
+    <color name="segmented_active_bg">#FFFFFF</color>
+    <color name="indigo_surface_subtle">#F4F6FF</color>
+    <color name="ai_pill_bg">#F1E8FF</color>
+    <color name="ai_card_border">#E9DDFD</color>
+    <color name="doubt_selected_border">#DDD0FB</color>
+    <color name="ai_avatar_light_bg">#EEF0F8</color>
+    <color name="ai_soft_tile_bg">#F3EBFF</color>
+    <color name="warning_amber_tile_bg">#FFFBEB</color>
+    <color name="match_badge_border">#D1FAE5</color>
+    <color name="logout_card_bg">#FFF5F5</color>
+    <color name="logout_card_border">#FEE2E2</color>
+</resources>

@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/dark_toolbar_leave_icon"
+        android:pathData="M23.64,7C23.19,6.66 18.71,3 12,3C10.5,3 9.09,3.18 7.82,3.47L18.17,13.82L23.64,7M3.27,1.73L2,3L5.05,6.05C2.53,7.31 0.8,8.7 0.36,9L12,23.5L16.36,18.08L19.73,21.45L21,20.18L3.27,1.73Z" />
+</vector>

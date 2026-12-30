@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/primary_indigo" />
+                    <corners android:radius="5dp" />
+                    <size android:width="18dp" android:height="18dp" />
+                </shape>
+            </item>
+            <item android:drawable="@drawable/ic_check_small" android:gravity="center" />
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_background" />
+            <stroke
+                android:width="1.5dp"
+                android:color="@color/checkbox_border" />
+            <corners android:radius="5dp" />
+            <size android:width="18dp" android:height="18dp" />
+        </shape>
+    </item>
+</selector>

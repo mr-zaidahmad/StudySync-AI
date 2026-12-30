@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="320dp"
+    android:viewportWidth="320"
+    android:viewportHeight="320">
+    <!-- Soft background card -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M32,16H288A16,16 0 0,1 304,32V288A16,16 0 0,1 288,304H32A16,16 0 0,1 16,288V32A16,16 0 0,1 32,16Z" />
+    <!-- Group studying illustration icon placeholder -->
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M160,90A30,30 0 1,0 160,150A30,30 0 1,0 160,90ZM160,165C136,165 88,177 88,201V220H232V201C232,177 184,165 160,165Z" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M230,120A20,20 0 1,0 230,160A20,20 0 1,0 230,120ZM230,172C218,172 195,178 195,190V205H265V190C265,178 242,172 230,172Z" />
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M90,120A20,20 0 1,0 90,160A20,20 0 1,0 90,120ZM90,172C78,172 55,178 55,190V205H125V190C125,178 102,172 90,172Z" />
+</vector>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_room"
+    app:startDestination="@id/roomLobbyFragment">
+
+    <fragment
+        android:id="@+id/roomLobbyFragment"
+        android:name="com.zaid.studysync.ui.session.RoomLobbyFragment"
+        android:label="Room Lobby"
+        tools:layout="@layout/fragment_room_lobby">
+        <action
+            android:id="@+id/action_lobby_to_participants"
+            app:destination="@id/participantsFragment" />
+        <action
+            android:id="@+id/action_lobby_to_videoPlayer"
+            app:destination="@id/videoPlayerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/participantsFragment"
+        android:name="com.zaid.studysync.ui.session.ParticipantsFragment"
+        android:label="Participants"
+        tools:layout="@layout/fragment_participants" />
+
+    <fragment
+        android:id="@+id/videoPlayerFragment"
+        android:name="com.zaid.studysync.ui.session.VideoPlayerFragment"
+        android:label="Live Study"
+        tools:layout="@layout/fragment_video_player">
+        <action
+            android:id="@+id/action_videoPlayer_to_participants"
+            app:destination="@id/participantsFragment" />
+        <action
+            android:id="@+id/action_videoPlayer_to_voicePanel"
+            app:destination="@id/voicePanelFragment" />
+        <action
+            android:id="@+id/action_videoPlayer_to_aiAssistant"
+            app:destination="@id/aiAssistantFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/voicePanelFragment"
+        android:name="com.zaid.studysync.ui.session.VoicePanelFragment"
+        android:label="Voice Panel"
+        tools:layout="@layout/fragment_voice_panel" />
+
+    <fragment
+        android:id="@+id/aiAssistantFragment"
+        android:name="com.zaid.studysync.ui.ai.AiAssistantFragment"
+        android:label="StudySync AI"
+        tools:layout="@layout/fragment_ai_assistant">
+        <action
+            android:id="@+id/action_aiAssistant_to_resources"
+            app:destination="@id/resourcesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resourcesFragment"
+        android:name="com.zaid.studysync.ui.ai.ResourcesFragment"
+        android:label="For You"
+        tools:layout="@layout/fragment_resources" />
+
+</navigation>

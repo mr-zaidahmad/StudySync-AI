@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="320dp"
+    android:viewportWidth="320"
+    android:viewportHeight="320">
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M32,16H288A16,16 0 0,1 304,32V288A16,16 0 0,1 288,304H32A16,16 0 0,1 16,288V32A16,16 0 0,1 32,16Z" />
+    <!-- AI Robot and student placeholder -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M160,85A35,35 0 1,0 160,155A35,35 0 1,0 160,85ZM125,170H195A25,25 0 0,1 220,195V225H100V195A25,25 0 0,1 125,170Z" />
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M145,115H155V125H145ZM165,115H175V125H165Z" />
+</vector>
