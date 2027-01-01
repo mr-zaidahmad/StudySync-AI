@@ -16,8 +16,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class AddNoteDialog : DialogFragment() {
@@ -68,6 +71,10 @@ class AddNoteDialog : DialogFragment() {
         btnCancelAddNote = view.findViewById(R.id.btnCancelAddNote)
         btnSaveAddNote = view.findViewById(R.id.btnSaveAddNote)
 
+        etAddNoteTitle.attachInputPolish(etAddNoteTitle)
+        etAddNoteContent.attachInputPolish(etAddNoteContent)
+        AnimationUtils.applyColoredShadow(btnSaveAddNote, R.color.primary_indigo)
+
         val currentSeconds = arguments?.getInt(
             ARG_TIMESTAMP_SECONDS,
             viewModel.currentPositionSeconds.toInt().coerceAtLeast(0)
@@ -100,16 +107,13 @@ class AddNoteDialog : DialogFragment() {
                 viewModel.addNoteState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
-                            btnSaveAddNote.isEnabled = true
-                            btnSaveAddNote.text = "Save Note"
+                            btnSaveAddNote.setLoadingState(false, "Save Note")
                         }
                         is UiState.Loading -> {
-                            btnSaveAddNote.isEnabled = false
-                            btnSaveAddNote.text = "Saving..."
+                            btnSaveAddNote.setLoadingState(true, "Save Note")
                         }
                         is UiState.Success -> {
-                            btnSaveAddNote.isEnabled = true
-                            btnSaveAddNote.text = "Save Note"
+                            btnSaveAddNote.setLoadingState(false, "Save Note")
                             Toast.makeText(
                                 requireContext(),
                                 "Private note saved at ${TimeFormatter.formatVideoSeconds(state.data.videoTimestampSeconds)}",
@@ -119,8 +123,7 @@ class AddNoteDialog : DialogFragment() {
                             dismiss()
                         }
                         is UiState.Error -> {
-                            btnSaveAddNote.isEnabled = true
-                            btnSaveAddNote.text = "Save Note"
+                            btnSaveAddNote.setLoadingState(false, "Save Note")
                             Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             viewModel.resetAddNoteState()
                         }

@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
+        android:paddingStart="20dp"
         android:paddingTop="16dp"
         android:paddingEnd="20dp"
         android:paddingBottom="14dp"
@@ -89,7 +89,7 @@
                     android:letterSpacing="0.05"
                     android:text="ALWAYS ONLINE"
                     android:textColor="@color/text_muted"
-                    android:textSize="9sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
@@ -148,6 +148,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
+        android:overScrollMode="always"
         android:paddingStart="20dp"
         android:paddingTop="14dp"
         android:paddingEnd="20dp"

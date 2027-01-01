@@ -81,6 +81,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:overScrollMode="always"
         android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/layoutNoteDetailFooter"
         app:layout_constraintEnd_toEndOf="parent"
@@ -185,6 +186,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:fontFamily="@font/inter"
+                        android:fontFeatureSettings="tnum, zero"
                         android:letterSpacing="0.04"
                         android:text="TIMESTAMP 00:00"
                         android:textColor="@color/primary_indigo_text_accent"
@@ -212,10 +214,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:fontFamily="@font/inter"
-                android:lineSpacingExtra="5dp"
+                android:lineSpacingMultiplier="1.35"
                 android:text=""
-                android:textColor="@color/text_label"
-                android:textSize="14sp" />
+                android:textColor="@color/text_body"
+                android:textSize="15sp" />
 
         </LinearLayout>
     </ScrollView>
@@ -239,9 +241,11 @@
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:backgroundTint="@color/secondary_emerald"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
             android:text="Jump to Video Timestamp"
             android:textAllCaps="false"
             android:textColor="@color/text_white"

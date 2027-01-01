@@ -29,10 +29,14 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.imageview.ShapeableImageView
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnchoredMenuItem
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.PreferenceManager
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import com.zaid.studysync.utils.encodeImageToBase64
 import com.zaid.studysync.utils.loadProfileAvatar
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -91,6 +95,9 @@ class EditProfileFragment : Fragment() {
         chipGroupSubjects = view.findViewById(R.id.chipGroupSubjects)
         btnSaveProfileChanges = view.findViewById(R.id.btnSaveProfileChanges)
 
+        etEditDisplayName.attachInputPolish()
+        AnimationUtils.applyColoredShadow(btnSaveProfileChanges, R.color.primary_indigo)
+
         val prefs = PreferenceManager(requireContext())
         if (prefs.getUserName().isNotEmpty()) {
             etEditDisplayName.setText(prefs.getUserName())
@@ -128,14 +135,12 @@ class EditProfileFragment : Fragment() {
     private fun encodeSelectedPhoto(uri: Uri) {
         viewLifecycleOwner.lifecycleScope.launch {
             isEncodingPhoto = true
-            btnSaveProfileChanges.isEnabled = false
-            btnSaveProfileChanges.text = "Processing Photo..."
+            btnSaveProfileChanges.setLoadingState(true, "Save Changes")
             val encoded = withContext(Dispatchers.IO) {
                 requireContext().encodeImageToBase64(uri)
             }
             isEncodingPhoto = false
-            btnSaveProfileChanges.isEnabled = true
-            btnSaveProfileChanges.text = "Save Changes"
+            btnSaveProfileChanges.setLoadingState(false, "Save Changes")
             if (encoded != null) {
                 currentPhotoBase64 = encoded
             } else {
@@ -202,16 +207,14 @@ class EditProfileFragment : Fragment() {
                     viewModel.updateProfileState.collect { state ->
                         when (state) {
                             is UiState.Idle -> {
+                                btnSaveProfileChanges.setLoadingState(false, "Save Changes")
                                 btnSaveProfileChanges.isEnabled = !isEncodingPhoto
-                                btnSaveProfileChanges.text = "Save Changes"
                             }
                             is UiState.Loading -> {
-                                btnSaveProfileChanges.isEnabled = false
-                                btnSaveProfileChanges.text = "Saving..."
+                                btnSaveProfileChanges.setLoadingState(true, "Save Changes")
                             }
                             is UiState.Success -> {
-                                btnSaveProfileChanges.isEnabled = true
-                                btnSaveProfileChanges.text = "Save Changes"
+                                btnSaveProfileChanges.setLoadingState(false, "Save Changes")
                                 PreferenceManager(requireContext()).apply {
                                     saveUserName(etEditDisplayName.text.toString().trim())
                                     saveAcademicYear(tvEditAcademicYear.text.toString().trim())
@@ -226,8 +229,7 @@ class EditProfileFragment : Fragment() {
                                 findNavController().navigateUp()
                             }
                             is UiState.Error -> {
-                                btnSaveProfileChanges.isEnabled = true
-                                btnSaveProfileChanges.text = "Save Changes"
+                                btnSaveProfileChanges.setLoadingState(false, "Save Changes")
                                 Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                                 viewModel.resetUpdateState()
                             }
@@ -324,21 +326,17 @@ class EditProfileFragment : Fragment() {
     }
 
     private fun showAcademicYearDropdown() {
-        val popup = ListPopupWindow(requireContext())
-        popup.anchorView = layoutEditAcademicYear
-        popup.width = layoutEditAcademicYear.width.coerceAtLeast(
-            (220 * resources.displayMetrics.density).toInt()
-        )
-        popup.isModal = true
-        popup.setBackgroundDrawable(
-            ContextCompat.getDrawable(requireContext(), R.drawable.bg_dropdown_popup)
-        )
-        popup.verticalOffset = (4 * resources.displayMetrics.density).toInt()
-        popup.setAdapter(ArrayAdapter(requireContext(), R.layout.item_dropdown_year, academicYears))
-        popup.setOnItemClickListener { _, _, position, _ ->
-            tvEditAcademicYear.text = academicYears[position]
-            popup.dismiss()
+        val menuItems = academicYears.mapIndexed { idx, year ->
+            AnchoredMenuItem(id = idx, title = year)
         }
-        popup.show()
+        AnimationUtils.showAnchoredMenu(
+            context = requireContext(),
+            anchor = layoutEditAcademicYear,
+            items = menuItems,
+            alignEnd = false,
+            matchAnchorWidth = true
+        ) { selected ->
+            tvEditAcademicYear.text = selected.title
+        }
     }
 }

@@ -106,10 +106,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:fontFamily="@font/inter"
+                android:fontFeatureSettings="tnum, zero"
                 android:letterSpacing="0.04"
                 android:text="SYNCED"
                 android:textColor="@color/text_white"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -174,6 +175,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/inter"
+                android:fontFeatureSettings="tnum, zero"
                 android:text="00:00 / 00:00"
                 android:textColor="@color/text_white"
                 android:textSize="11sp"
@@ -187,6 +189,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:overScrollMode="always"
         android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/layoutPlayerToolbar"
         app:layout_constraintEnd_toEndOf="parent"
@@ -380,11 +383,12 @@
                     android:layout_height="44dp"
                     android:background="@drawable/bg_lecture_badge"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:gravity="center"
                     android:lineSpacingExtra="1dp"
                     android:text="SESSION"
                     android:textColor="#818CF8"
-                    android:textSize="9sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -520,11 +524,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
+                android:ellipsize="end"
                 android:fontFamily="@font/inter"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.03"
+                android:maxLines="1"
                 android:text="MIC"
                 android:textColor="@color/text_secondary"
-                android:textSize="9sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -557,11 +563,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
+                android:ellipsize="end"
                 android:fontFamily="@font/inter"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.03"
+                android:maxLines="1"
                 android:text="CHAT"
                 android:textColor="#818CF8"
-                android:textSize="9sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -593,11 +601,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
+                android:ellipsize="end"
                 android:fontFamily="@font/inter"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.03"
+                android:maxLines="1"
                 android:text="DOUBT"
                 android:textColor="@color/text_secondary"
-                android:textSize="9sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -630,11 +640,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
+                android:ellipsize="end"
                 android:fontFamily="@font/inter"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.03"
+                android:maxLines="1"
                 android:text="NOTE"
                 android:textColor="@color/text_secondary"
-                android:textSize="9sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -667,11 +679,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
+                android:ellipsize="end"
                 android:fontFamily="@font/inter"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.03"
+                android:maxLines="1"
                 android:text="AI"
                 android:textColor="#C4B5FD"
-                android:textSize="9sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -703,11 +717,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
+                android:ellipsize="end"
                 android:fontFamily="@font/inter"
-                android:letterSpacing="0.04"
+                android:letterSpacing="0.03"
+                android:maxLines="1"
                 android:text="LEAVE"
                 android:textColor="@color/dark_toolbar_leave_icon"
-                android:textSize="9sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 

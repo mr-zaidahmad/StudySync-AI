@@ -25,9 +25,13 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
 import com.zaid.studysync.R
 import com.zaid.studysync.ui.main.MainActivity
+import com.zaid.studysync.utils.AnchoredMenuItem
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.PreferenceManager
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import com.zaid.studysync.utils.encodeImageToBase64
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -84,6 +88,9 @@ class ProfileSetupFragment : Fragment() {
         tvAcademicYear = view.findViewById(R.id.tvAcademicYear)
         btnContinue = view.findViewById(R.id.btnContinue)
 
+        etDisplayName.attachInputPolish()
+        AnimationUtils.applyColoredShadow(btnContinue, R.color.primary_indigo)
+
         val currentName = viewModel.getCurrentDisplayName()
         if (!currentName.isNullOrBlank() && etDisplayName.text.isNullOrBlank()) {
             etDisplayName.setText(currentName)
@@ -139,26 +146,18 @@ class ProfileSetupFragment : Fragment() {
     }
 
     private fun showAcademicYearDropdown() {
-        val popup = ListPopupWindow(requireContext())
-        popup.anchorView = layoutAcademicYear
-        popup.width = layoutAcademicYear.width
-        popup.isModal = true
-        popup.setBackgroundDrawable(
-            ContextCompat.getDrawable(requireContext(), R.drawable.bg_dropdown_popup)
-        )
-        popup.verticalOffset = (4 * resources.displayMetrics.density).toInt()
-
-        val adapter = ArrayAdapter(
-            requireContext(),
-            R.layout.item_dropdown_year,
-            academicYears
-        )
-        popup.setAdapter(adapter)
-        popup.setOnItemClickListener { _, _, position, _ ->
-            tvAcademicYear.text = academicYears[position]
-            popup.dismiss()
+        val menuItems = academicYears.mapIndexed { idx, year ->
+            AnchoredMenuItem(id = idx, title = year)
         }
-        popup.show()
+        AnimationUtils.showAnchoredMenu(
+            context = requireContext(),
+            anchor = layoutAcademicYear,
+            items = menuItems,
+            alignEnd = false,
+            matchAnchorWidth = true
+        ) { selected ->
+            tvAcademicYear.text = selected.title
+        }
     }
 
     private fun attemptSaveProfile() {
@@ -188,12 +187,11 @@ class ProfileSetupFragment : Fragment() {
                 viewModel.profileState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
+                            btnContinue.setLoadingState(false, "Continue")
                             btnContinue.isEnabled = !isEncodingPhoto
-                            btnContinue.text = "Continue"
                         }
                         is UiState.Loading -> {
-                            btnContinue.isEnabled = false
-                            btnContinue.text = "Saving..."
+                            btnContinue.setLoadingState(true, "Continue")
                         }
                         is UiState.Success -> {
                             val user = viewModel.currentUserProfile
@@ -211,6 +209,7 @@ class ProfileSetupFragment : Fragment() {
                             requireActivity().finish()
                         }
                         is UiState.Error -> {
+                            btnContinue.setLoadingState(false, "Continue")
                             Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             viewModel.resetStates()
                         }

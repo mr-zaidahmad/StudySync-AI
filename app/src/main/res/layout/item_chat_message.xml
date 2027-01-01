@@ -46,10 +46,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:fontFamily="@font/inter"
+                android:fontFeatureSettings="tnum, zero"
                 android:includeFontPadding="false"
                 android:text=""
                 android:textColor="@color/text_secondary"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <TextView
@@ -59,7 +60,7 @@
             android:layout_marginTop="6dp"
             android:background="@drawable/bg_chat_bubble"
             android:fontFamily="@font/inter"
-            android:lineSpacingExtra="3dp"
+            android:lineSpacingMultiplier="1.35"
             android:paddingStart="14dp"
             android:paddingTop="12dp"
             android:paddingEnd="14dp"

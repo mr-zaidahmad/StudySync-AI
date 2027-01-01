@@ -19,9 +19,12 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
 import com.zaid.studysync.ui.main.MainActivity
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.PreferenceManager
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import com.zaid.studysync.utils.isValidEmail
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class LoginFragment : Fragment() {
@@ -54,6 +57,10 @@ class LoginFragment : Fragment() {
         btnGoogleLogin = view.findViewById(R.id.btnGoogleLogin)
         btnAppleLogin = view.findViewById(R.id.btnAppleLogin)
         tvGoToSignUp = view.findViewById(R.id.tvGoToSignUp)
+
+        etLoginEmail.attachInputPolish()
+        etLoginPassword.attachInputPolish()
+        AnimationUtils.applyColoredShadow(btnLogin, R.color.primary_indigo)
 
         tvGoToSignUp.setOnClickListener {
             findNavController().navigate(R.id.action_login_to_signUp)
@@ -118,12 +125,10 @@ class LoginFragment : Fragment() {
                 viewModel.loginState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
-                            btnLogin.isEnabled = true
-                            btnLogin.text = "Log In"
+                            btnLogin.setLoadingState(false, "Log In")
                         }
                         is UiState.Loading -> {
-                            btnLogin.isEnabled = false
-                            btnLogin.text = "Please wait..."
+                            btnLogin.setLoadingState(true, "Log In")
                         }
                         is UiState.Success -> {
                             val profileDone = state.data
@@ -146,6 +151,7 @@ class LoginFragment : Fragment() {
                             }
                         }
                         is UiState.Error -> {
+                            btnLogin.setLoadingState(false, "Log In")
                             Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             viewModel.resetStates()
                         }

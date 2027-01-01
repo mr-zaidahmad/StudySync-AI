@@ -10,7 +10,6 @@ import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
-import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.view.ViewCompat
@@ -28,8 +27,11 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.zaid.studysync.R
 import com.zaid.studysync.ui.common.EmptyStateView
+import com.zaid.studysync.utils.AnchoredMenuItem
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import kotlinx.coroutines.launch
 
 class ChatBottomSheet : BottomSheetDialogFragment() {
@@ -252,17 +254,22 @@ class ChatBottomSheet : BottomSheetDialogFragment() {
         rvChatMessages.adapter = adapter
         ViewCompat.setNestedScrollingEnabled(rvChatMessages, true)
         emptyChatState.setDarkSurfaceStyle()
+        etChatMessage.attachInputPolish()
 
         btnEmoji.setOnClickListener { anchor ->
-            val reactions = listOf("👍", "❤️", "💡", "🔥", "👏", "🤔")
-            val popup = PopupMenu(requireContext(), anchor)
-            reactions.forEachIndexed { idx, emoji -> popup.menu.add(0, idx, idx, emoji) }
-            popup.setOnMenuItemClickListener { item ->
-                val emoji = reactions.getOrNull(item.itemId).orEmpty()
+            val reactions = listOf("👍  Thumbs up", "❤️  Love", "💡  Great idea", "🔥  Fire", "👏  Clap", "🤔  Thinking")
+            val rawEmojis = listOf("👍", "❤️", "💡", "🔥", "👏", "🤔")
+            AnimationUtils.showAnchoredMenu(
+                context = requireContext(),
+                anchor = anchor,
+                items = reactions.mapIndexed { idx, label ->
+                    AnchoredMenuItem(id = idx, title = label)
+                },
+                alignEnd = true
+            ) { item ->
+                val emoji = rawEmojis.getOrNull(item.id).orEmpty()
                 etChatMessage.append(emoji)
-                true
             }
-            popup.show()
         }
 
         btnSendChat.setOnClickListener {

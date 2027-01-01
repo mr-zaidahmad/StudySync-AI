@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/screen_background"
     android:fillViewport="true"
+    android:overScrollMode="always"
     android:scrollbars="none">
 
     <LinearLayout
@@ -93,6 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/inter"
+                android:fontFeatureSettings="tnum, zero"
                 android:text="Version 1.0"
                 android:textColor="@color/primary_indigo_text_accent"
                 android:textSize="12sp"
@@ -104,7 +106,7 @@
                 android:layout_marginTop="12dp"
                 android:fontFamily="@font/inter"
                 android:gravity="center"
-                android:lineSpacingExtra="4dp"
+                android:lineSpacingMultiplier="1.35"
                 android:text="Smart Collaborative Learning Platform built for students to watch lecture videos together, ask timestamped questions, and organize study notes in real time."
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
@@ -119,7 +121,7 @@
             android:letterSpacing="0.06"
             android:text="KEY FEATURES"
             android:textColor="@color/text_muted"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -135,7 +137,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/inter"
-                android:lineSpacingExtra="6dp"
+                android:lineSpacingMultiplier="1.35"
                 android:text="• Shared study rooms with unique 6-digit invite codes\n• Real-time group chat and live participant management\n• Timestamped Doubt Timeline synced across room members\n• Private lecture notes with quick search and editing\n• Light, Dark, and System theme support"
                 android:textColor="@color/text_body"
                 android:textSize="13sp" />
@@ -150,7 +152,7 @@
             android:letterSpacing="0.06"
             android:text="DEVELOPER"
             android:textColor="@color/text_muted"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -166,7 +168,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/inter"
-                android:lineSpacingExtra="4dp"
+                android:lineSpacingMultiplier="1.35"
                 android:text="Developed by Zaid Ahmad - Final Year Project, BS Software Engineering, University of Haripur"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"

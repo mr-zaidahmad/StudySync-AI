@@ -10,6 +10,8 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.imageview.ShapeableImageView
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnchoredMenuItem
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.loadProfileAvatar
 
 data class ParticipantUiItem(
@@ -79,8 +81,23 @@ class ParticipantsAdapter(
             holder.btnAction.visibility = View.VISIBLE
             holder.btnAction.setBackgroundResource(R.drawable.bg_icon_tile_danger)
             holder.ivActionIcon.setImageResource(R.drawable.ic_person_remove)
-            holder.btnAction.setOnClickListener {
-                onRemoveParticipant(item)
+            holder.btnAction.setOnClickListener { anchor ->
+                AnimationUtils.showAnchoredMenu(
+                    context = context,
+                    anchor = anchor,
+                    items = listOf(
+                        AnchoredMenuItem(
+                            id = 1,
+                            title = "Remove from Room",
+                            iconResId = R.drawable.ic_person_remove,
+                            isDestructive = true
+                        )
+                    ),
+                    alignEnd = true,
+                    matchAnchorWidth = false
+                ) {
+                    onRemoveParticipant(item)
+                }
             }
         } else {
             holder.btnAction.visibility = View.GONE

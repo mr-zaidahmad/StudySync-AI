@@ -21,23 +21,33 @@ import androidx.recyclerview.widget.RecyclerView
 import com.zaid.studysync.R
 import com.zaid.studysync.data.model.StudyRoom
 import com.zaid.studysync.ui.common.EmptyStateView
+import com.zaid.studysync.ui.common.SkeletonListView
 import com.zaid.studysync.ui.session.RoomActivity
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import kotlinx.coroutines.launch
 
 class RoomsFragment : Fragment() {
 
     private val viewModel: RoomsViewModel by viewModels()
 
+    private lateinit var layoutRoomsRoot: ViewGroup
+    private lateinit var btnToggleSearchRooms: View
+    private lateinit var viewRoomsTabIndicator: View
     private lateinit var tabActive: TextView
     private lateinit var tabPastSessions: TextView
+    private lateinit var layoutSearchRooms: View
     private lateinit var etSearchRooms: EditText
+    private lateinit var btnCloseSearchRooms: View
     private lateinit var rvRooms: RecyclerView
+    private lateinit var skeletonRooms: SkeletonListView
     private lateinit var emptyRooms: EmptyStateView
     private lateinit var adapter: RoomsAdapter
 
     private var showActive = true
+    private var isSearchExpanded = false
     private var activeList: List<StudyRoom> = emptyList()
     private var pastList: List<StudyRoom> = emptyList()
     private var activeState: UiState<List<StudyRoom>> = UiState.Loading
@@ -54,11 +64,20 @@ class RoomsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        layoutRoomsRoot = view.findViewById(R.id.layoutRooms)
+        btnToggleSearchRooms = view.findViewById(R.id.btnToggleSearchRooms)
+        viewRoomsTabIndicator = view.findViewById(R.id.viewRoomsTabIndicator)
         tabActive = view.findViewById(R.id.tabActive)
         tabPastSessions = view.findViewById(R.id.tabPastSessions)
+        layoutSearchRooms = view.findViewById(R.id.layoutSearchRooms)
         etSearchRooms = view.findViewById(R.id.etSearchRooms)
+        btnCloseSearchRooms = view.findViewById(R.id.btnCloseSearchRooms)
         rvRooms = view.findViewById(R.id.rvRooms)
+        skeletonRooms = view.findViewById(R.id.skeletonRooms)
         emptyRooms = view.findViewById(R.id.emptyRooms)
+
+        skeletonRooms.configure(SkeletonListView.CardPreset.ROOM_CARD, 3)
+        etSearchRooms.attachInputPolish(layoutSearchRooms)
 
         adapter = RoomsAdapter(emptyList()) { room ->
             val intent = Intent(requireContext(), RoomActivity::class.java).apply {
@@ -75,10 +94,38 @@ class RoomsFragment : Fragment() {
         rvRooms.layoutManager = LinearLayoutManager(requireContext())
         rvRooms.adapter = adapter
 
+        btnToggleSearchRooms.setOnClickListener {
+            isSearchExpanded = !isSearchExpanded
+            AnimationUtils.toggleSearchBar(
+                sceneRoot = layoutRoomsRoot,
+                searchContainer = layoutSearchRooms,
+                searchEditText = etSearchRooms,
+                expand = isSearchExpanded,
+                onClosed = { renderCurrentTab() }
+            )
+        }
+
+        btnCloseSearchRooms.setOnClickListener {
+            if (etSearchRooms.text.isNotEmpty()) {
+                etSearchRooms.text.clear()
+            } else {
+                isSearchExpanded = false
+                AnimationUtils.toggleSearchBar(
+                    sceneRoot = layoutRoomsRoot,
+                    searchContainer = layoutSearchRooms,
+                    searchEditText = etSearchRooms,
+                    expand = false,
+                    onClosed = { renderCurrentTab() }
+                )
+            }
+        }
+
+        updateTabsUi(animate = false)
+
         tabActive.setOnClickListener {
             if (!showActive) {
                 showActive = true
-                updateTabsUi()
+                updateTabsUi(animate = true)
                 renderCurrentTab()
             }
         }
@@ -86,7 +133,7 @@ class RoomsFragment : Fragment() {
         tabPastSessions.setOnClickListener {
             if (showActive) {
                 showActive = false
-                updateTabsUi()
+                updateTabsUi(animate = true)
                 renderCurrentTab()
             }
         }
@@ -129,42 +176,41 @@ class RoomsFragment : Fragment() {
         }
     }
 
-    private fun updateTabsUi() {
+    private fun updateTabsUi(animate: Boolean) {
         val activeTextColor = ContextCompat.getColor(requireContext(), R.color.text_primary)
         val inactiveTextColor = ContextCompat.getColor(requireContext(), R.color.text_secondary)
 
-        if (showActive) {
-            tabActive.setBackgroundResource(R.drawable.bg_segmented_active)
-            tabActive.elevation = 2f
-            tabActive.setTextColor(activeTextColor)
+        tabActive.setTextColor(if (showActive) activeTextColor else inactiveTextColor)
+        tabPastSessions.setTextColor(if (!showActive) activeTextColor else inactiveTextColor)
 
-            tabPastSessions.background = null
-            tabPastSessions.elevation = 0f
-            tabPastSessions.setTextColor(inactiveTextColor)
-        } else {
-            tabPastSessions.setBackgroundResource(R.drawable.bg_segmented_active)
-            tabPastSessions.elevation = 2f
-            tabPastSessions.setTextColor(activeTextColor)
-
-            tabActive.background = null
-            tabActive.elevation = 0f
-            tabActive.setTextColor(inactiveTextColor)
-        }
+        AnimationUtils.glideTabIndicator(
+            indicator = viewRoomsTabIndicator,
+            selectedIndex = if (showActive) 0 else 1,
+            tabCount = 2,
+            animate = animate
+        )
     }
 
     private fun renderCurrentTab() {
         val currentState = if (showActive) activeState else pastState
         when (currentState) {
             is UiState.Loading, is UiState.Idle -> {
-                rvRooms.visibility = View.GONE
-                emptyRooms.showLoading("Loading rooms...")
+                AnimationUtils.crossFadeVisibility(
+                    showView = skeletonRooms,
+                    rvRooms,
+                    emptyRooms
+                )
                 return
             }
             is UiState.Error -> {
-                rvRooms.visibility = View.GONE
                 emptyRooms.showError(
                     message = currentState.message,
                     onRetryClick = { viewModel.retryRooms() }
+                )
+                AnimationUtils.crossFadeVisibility(
+                    showView = emptyRooms,
+                    skeletonRooms,
+                    rvRooms
                 )
                 return
             }
@@ -199,7 +245,6 @@ class RoomsFragment : Fragment() {
         adapter.updateItems(uiItems)
 
         if (uiItems.isEmpty()) {
-            rvRooms.visibility = View.GONE
             if (showActive) {
                 emptyRooms.showEmpty(
                     iconResId = R.drawable.ic_layers,
@@ -225,9 +270,17 @@ class RoomsFragment : Fragment() {
                     }
                 )
             }
+            AnimationUtils.crossFadeVisibility(
+                showView = emptyRooms,
+                skeletonRooms,
+                rvRooms
+            )
         } else {
-            emptyRooms.hide()
-            rvRooms.visibility = View.VISIBLE
+            AnimationUtils.crossFadeVisibility(
+                showView = rvRooms,
+                skeletonRooms,
+                emptyRooms
+            )
         }
     }
 }

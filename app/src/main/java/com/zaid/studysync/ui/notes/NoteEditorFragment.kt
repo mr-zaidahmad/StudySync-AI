@@ -15,8 +15,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class NoteEditorFragment : Fragment() {
@@ -50,6 +53,10 @@ class NoteEditorFragment : Fragment() {
         etNoteEditorTitle = view.findViewById(R.id.etNoteEditorTitle)
         tvEditorTimestamp = view.findViewById(R.id.tvEditorTimestamp)
         etNoteEditorBody = view.findViewById(R.id.etNoteEditorBody)
+
+        etNoteEditorTitle.attachInputPolish(null)
+        etNoteEditorBody.attachInputPolish(null)
+        AnimationUtils.applyColoredShadow(btnSaveNote, R.color.primary_indigo)
 
         noteId = arguments?.getString(NoteDetailFragment.ARG_NOTE_ID).orEmpty()
         roomId = arguments?.getString(NoteDetailFragment.ARG_ROOM_ID).orEmpty()
@@ -117,23 +124,19 @@ class NoteEditorFragment : Fragment() {
                 viewModel.saveNoteState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
-                            btnSaveNote.isEnabled = true
-                            btnSaveNote.text = "Save"
+                            btnSaveNote.setLoadingState(false, "Save")
                         }
                         is UiState.Loading -> {
-                            btnSaveNote.isEnabled = false
-                            btnSaveNote.text = "Saving..."
+                            btnSaveNote.setLoadingState(true, "Save")
                         }
                         is UiState.Success -> {
-                            btnSaveNote.isEnabled = true
-                            btnSaveNote.text = "Save"
+                            btnSaveNote.setLoadingState(false, "Save")
                             Toast.makeText(requireContext(), "Note saved", Toast.LENGTH_SHORT).show()
                             viewModel.resetMutationStates()
                             findNavController().navigateUp()
                         }
                         is UiState.Error -> {
-                            btnSaveNote.isEnabled = true
-                            btnSaveNote.text = "Save"
+                            btnSaveNote.setLoadingState(false, "Save")
                             Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             viewModel.resetMutationStates()
                         }

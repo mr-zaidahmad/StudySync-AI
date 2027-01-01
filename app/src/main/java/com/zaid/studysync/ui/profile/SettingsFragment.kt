@@ -23,6 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 import com.zaid.studysync.utils.PermissionHelper
 import com.zaid.studysync.utils.PreferenceManager
@@ -35,6 +36,7 @@ class SettingsFragment : Fragment() {
 
     private lateinit var switchNotifications: SwitchMaterial
     private lateinit var switchEmailAlerts: SwitchMaterial
+    private lateinit var viewThemeTabIndicator: View
     private lateinit var tabThemeLight: TextView
     private lateinit var tabThemeDark: TextView
     private lateinit var tabThemeSystem: TextView
@@ -78,6 +80,7 @@ class SettingsFragment : Fragment() {
         preferenceManager = PreferenceManager(requireContext())
         switchNotifications = view.findViewById(R.id.switchPushNotifications)
         switchEmailAlerts = view.findViewById(R.id.switchEmailAlerts)
+        viewThemeTabIndicator = view.findViewById(R.id.viewThemeTabIndicator)
         tabThemeLight = view.findViewById(R.id.tabThemeLight)
         tabThemeDark = view.findViewById(R.id.tabThemeDark)
         tabThemeSystem = view.findViewById(R.id.tabThemeSystem)
@@ -97,6 +100,7 @@ class SettingsFragment : Fragment() {
 
         switchNotifications.setOnCheckedChangeListener { _, isChecked ->
             if (ignoreSwitchEvents) return@setOnCheckedChangeListener
+            AnimationUtils.playToggleSquash(switchNotifications)
             if (isChecked) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                     !PermissionHelper.hasNotificationPermission(requireContext())
@@ -121,6 +125,7 @@ class SettingsFragment : Fragment() {
 
         switchEmailAlerts.setOnCheckedChangeListener { _, isChecked ->
             if (ignoreSwitchEvents) return@setOnCheckedChangeListener
+            AnimationUtils.playToggleSquash(switchEmailAlerts)
             preferenceManager.setEmailAlertsEnabled(isChecked)
             viewModel.saveNotificationPreferences(switchNotifications.isChecked, isChecked)
             val msg = if (isChecked) {
@@ -131,7 +136,7 @@ class SettingsFragment : Fragment() {
             Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
         }
 
-        updateAppearanceTabUi(preferenceManager.getThemeMode())
+        updateAppearanceTabUi(preferenceManager.getThemeMode(), animate = false)
 
         tabThemeLight.setOnClickListener { applyThemeSelection(Constants.THEME_LIGHT) }
         tabThemeDark.setOnClickListener { applyThemeSelection(Constants.THEME_DARK) }
@@ -211,29 +216,31 @@ class SettingsFragment : Fragment() {
 
     private fun applyThemeSelection(mode: String) {
         preferenceManager.saveThemeMode(mode)
-        updateAppearanceTabUi(mode)
-        preferenceManager.applySavedTheme()
+        updateAppearanceTabUi(mode, animate = true)
+        viewThemeTabIndicator.postDelayed({
+            if (isAdded) {
+                preferenceManager.applySavedTheme()
+            }
+        }, 230L)
     }
 
-    private fun updateAppearanceTabUi(mode: String) {
-        val selected = when (mode) {
-            Constants.THEME_DARK -> tabThemeDark
-            Constants.THEME_SYSTEM -> tabThemeSystem
-            else -> tabThemeLight
+    private fun updateAppearanceTabUi(mode: String, animate: Boolean = true) {
+        val selectedIndex = when (mode) {
+            Constants.THEME_DARK -> 1
+            Constants.THEME_SYSTEM -> 2
+            else -> 0
         }
         val activeColor = ContextCompat.getColor(requireContext(), R.color.text_primary)
         val inactiveColor = ContextCompat.getColor(requireContext(), R.color.text_secondary)
 
-        listOf(tabThemeLight, tabThemeDark, tabThemeSystem).forEach { tab ->
-            if (tab == selected) {
-                tab.setBackgroundResource(R.drawable.bg_segmented_active)
-                tab.elevation = 2f
-                tab.setTextColor(activeColor)
-            } else {
-                tab.background = null
-                tab.elevation = 0f
-                tab.setTextColor(inactiveColor)
-            }
+        listOf(tabThemeLight, tabThemeDark, tabThemeSystem).forEachIndexed { idx, tab ->
+            tab.setTextColor(if (idx == selectedIndex) activeColor else inactiveColor)
         }
+        AnimationUtils.glideTabIndicator(
+            indicator = viewThemeTabIndicator,
+            selectedIndex = selectedIndex,
+            tabCount = 3,
+            animate = animate
+        )
     }
 }

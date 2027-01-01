@@ -24,6 +24,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_preview_btn"
             android:fontFamily="@font/inter"
+            android:fontFeatureSettings="tnum, zero"
             android:paddingStart="10dp"
             android:paddingTop="4dp"
             android:paddingEnd="10dp"
@@ -47,7 +48,7 @@
             android:letterSpacing="0.04"
             android:text=""
             android:textColor="@color/text_muted"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -57,8 +58,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
+        android:ellipsize="end"
         android:fontFamily="@font/inter"
         android:includeFontPadding="false"
+        android:maxLines="1"
         android:text=""
         android:textColor="@color/text_primary"
         android:textSize="16sp"
@@ -73,7 +76,7 @@
         android:ellipsize="end"
         android:fontFamily="@font/inter"
         android:lineSpacingExtra="3dp"
-        android:maxLines="3"
+        android:maxLines="2"
         android:text=""
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />

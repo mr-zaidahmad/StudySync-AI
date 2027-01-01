@@ -55,6 +55,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:overScrollMode="always"
         android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/btnCreateStudyRoom"
         app:layout_constraintEnd_toEndOf="parent"
@@ -272,6 +273,7 @@
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_search_box"
                 android:nestedScrollingEnabled="false"
+                android:overScrollMode="always"
                 android:visibility="gone" />
 
             <!-- Selected Friend Chips -->
@@ -279,7 +281,8 @@
                 android:id="@+id/rvInvitedFriends"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" />
+                android:layout_marginTop="12dp"
+                android:overScrollMode="always" />
 
         </LinearLayout>
     </ScrollView>
@@ -293,9 +296,11 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:backgroundTint="@color/primary_indigo"
+        android:ellipsize="end"
         android:fontFamily="@font/inter"
         android:insetTop="0dp"
         android:insetBottom="0dp"
+        android:maxLines="1"
         android:text="Create Study Room"
         android:textAllCaps="false"
         android:textColor="@color/text_white"

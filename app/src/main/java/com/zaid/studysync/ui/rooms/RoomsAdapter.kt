@@ -10,6 +10,8 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
+import com.zaid.studysync.utils.attachInteractiveCardTilt
 
 data class RoomUiItem(
     val id: String = "",
@@ -61,6 +63,8 @@ class RoomsAdapter(
             holder.btnJoinRoomCard.text = "View Summary"
         }
 
+        holder.itemView.attachInteractiveCardTilt()
+        AnimationUtils.applyColoredShadow(holder.btnJoinRoomCard, R.color.primary_indigo)
         holder.btnJoinRoomCard.setOnClickListener { onJoinClick(item) }
     }
 

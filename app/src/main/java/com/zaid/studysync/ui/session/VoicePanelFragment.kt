@@ -28,6 +28,7 @@ import com.zaid.studysync.data.model.RoomMember
 import com.zaid.studysync.manager.VoiceConnectionState
 import com.zaid.studysync.ui.common.EmptyStateView
 import com.zaid.studysync.ui.common.PermissionExplainerDialog
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 import com.zaid.studysync.utils.PermissionHelper
 import com.zaid.studysync.utils.UiState
@@ -129,6 +130,7 @@ class VoicePanelFragment : Fragment() {
 
         btnVoiceMicToggle.setOnClickListener {
             if (viewModel.isVoiceActive()) {
+                AnimationUtils.playToggleSquash(btnVoiceMicToggle)
                 viewModel.toggleVoiceMute()
             } else {
                 ensureMicPermissionAndJoinVoice()
@@ -144,6 +146,7 @@ class VoicePanelFragment : Fragment() {
                 ).show()
                 return@setOnClickListener
             }
+            AnimationUtils.playToggleSquash(btnVoiceSpeakerToggle)
             viewModel.toggleVoiceSpeaker()
         }
 

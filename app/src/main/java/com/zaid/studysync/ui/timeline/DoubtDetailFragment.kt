@@ -23,7 +23,9 @@ import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
 import com.zaid.studysync.data.model.Doubt
 import com.zaid.studysync.ui.ai.AiAssistantFragment
+import com.zaid.studysync.ui.common.HoldToConfirmDialog
 import com.zaid.studysync.ui.session.RoomActivity
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
 import kotlinx.coroutines.launch
@@ -45,6 +47,7 @@ class DoubtDetailFragment : Fragment() {
     private val viewModel: TimelineViewModel by viewModels()
 
     private lateinit var btnCloseDoubtDetail: View
+    private lateinit var btnDeleteDoubt: View
     private lateinit var btnShareDoubt: View
     private lateinit var tvDoubtDetailTime: TextView
     private lateinit var tvDoubtDetailTitle: TextView
@@ -69,6 +72,7 @@ class DoubtDetailFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         btnCloseDoubtDetail = view.findViewById(R.id.btnCloseDoubtDetail)
+        btnDeleteDoubt = view.findViewById(R.id.btnDeleteDoubt)
         btnShareDoubt = view.findViewById(R.id.btnShareDoubt)
         tvDoubtDetailTime = view.findViewById(R.id.tvDoubtDetailTime)
         tvDoubtDetailTitle = view.findViewById(R.id.tvDoubtDetailTitle)
@@ -78,6 +82,9 @@ class DoubtDetailFragment : Fragment() {
         tvAiExplainPara2 = view.findViewById(R.id.tvAiExplainPara2)
         btnGenerateAiAnswer = view.findViewById(R.id.btnGenerateAiAnswer)
         btnJumpToPointVideo = view.findViewById(R.id.btnJumpToPointVideo)
+
+        AnimationUtils.applyColoredShadow(btnJumpToPointVideo, R.color.primary_indigo)
+        AnimationUtils.applyColoredShadow(btnGenerateAiAnswer, R.color.accent_violet)
 
         val doubtId = arguments?.getString(ARG_DOUBT_ID).orEmpty()
         val roomId = arguments?.getString(ARG_ROOM_ID).orEmpty()
@@ -103,6 +110,19 @@ class DoubtDetailFragment : Fragment() {
 
         btnCloseDoubtDetail.setOnClickListener {
             findNavController().navigateUp()
+        }
+
+        btnDeleteDoubt.setOnClickListener {
+            val d = currentDoubt ?: initialDoubt
+            if (d.id.isBlank()) return@setOnClickListener
+            HoldToConfirmDialog.show(
+                context = requireContext(),
+                title = "Delete Doubt?",
+                message = "Press and hold to permanently remove this doubt from the timeline.",
+                holdLabel = "Hold to Delete Doubt",
+                iconResId = R.drawable.ic_trash,
+                onConfirmed = { viewModel.deleteDoubt(d.id) }
+            )
         }
 
         view.findViewById<View>(R.id.pillAiExplained)?.setOnClickListener {
@@ -187,6 +207,26 @@ class DoubtDetailFragment : Fragment() {
                         )
                     }
                 }
+
+                launch {
+                    viewModel.deleteDoubtState.collect { delState ->
+                        when (delState) {
+                            is UiState.Loading -> btnDeleteDoubt.isEnabled = false
+                            is UiState.Success -> {
+                                btnDeleteDoubt.isEnabled = true
+                                Toast.makeText(requireContext(), "Doubt deleted", Toast.LENGTH_SHORT).show()
+                                viewModel.resetDeleteDoubtState()
+                                findNavController().navigateUp()
+                            }
+                            is UiState.Error -> {
+                                btnDeleteDoubt.isEnabled = true
+                                Toast.makeText(requireContext(), delState.message, Toast.LENGTH_LONG).show()
+                                viewModel.resetDeleteDoubtState()
+                            }
+                            is UiState.Idle -> btnDeleteDoubt.isEnabled = true
+                        }
+                    }
+                }
             }
         }
     }
@@ -201,7 +241,9 @@ class DoubtDetailFragment : Fragment() {
             doubt.roomName.isNotBlank() -> doubt.roomName
             else -> "Study Doubt"
         }
-        tvOriginalQuestion.text = if (doubt.question.isNotBlank()) "\"${doubt.question}\"" else ""
+        val canDelete = doubt.id.isNotBlank() && doubt.askedById == viewModel.getCurrentUid()
+        btnDeleteDoubt.visibility = if (canDelete) View.VISIBLE else View.GONE
+        tvOriginalQuestion.text = AnimationUtils.formatHangingQuote(tvOriginalQuestion, doubt.question)
 
         if (doubt.aiAnswer.isNotBlank()) {
             layoutAiExplainLoading.visibility = View.GONE

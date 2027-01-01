@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/screen_background"
     android:fillViewport="true"
+    android:overScrollMode="always"
     android:scrollbars="none">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -37,8 +38,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:layout_marginEnd="12dp"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:includeFontPadding="false"
+            android:maxLines="1"
             android:text="Hello! 👋"
             android:textColor="@color/text_primary"
             android:textSize="26sp"
@@ -285,6 +288,17 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:nestedScrollingEnabled="false"
+            android:overScrollMode="always"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvActiveRoomsHeader" />
+
+        <com.zaid.studysync.ui.common.SkeletonListView
+            android:id="@+id/skeletonHomeRooms"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvActiveRoomsHeader" />

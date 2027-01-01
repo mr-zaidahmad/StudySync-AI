@@ -140,6 +140,18 @@ class DoubtRepository(
         }
     }
 
+    suspend fun deleteDoubt(doubtId: String): Result<Unit> {
+        if (doubtId.isBlank()) return Result.failure(IllegalArgumentException("Missing doubt ID."))
+        return try {
+            doubts.document(doubtId).delete().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     suspend fun getMyDoubtsCount(uid: String): Result<Long> {
         return try {
             val count = doubts.whereEqualTo("askedById", uid)

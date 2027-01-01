@@ -15,8 +15,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import com.zaid.studysync.utils.isValidEmail
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class ForgotPasswordFragment : Fragment() {
@@ -41,6 +44,9 @@ class ForgotPasswordFragment : Fragment() {
         btnBack = view.findViewById(R.id.btnBack)
         etForgotEmail = view.findViewById(R.id.etForgotEmail)
         btnSendResetLink = view.findViewById(R.id.btnSendResetLink)
+
+        etForgotEmail.attachInputPolish()
+        AnimationUtils.applyColoredShadow(btnSendResetLink, R.color.primary_indigo)
 
         btnBack.setOnClickListener {
             findNavController().navigateUp()
@@ -86,12 +92,10 @@ class ForgotPasswordFragment : Fragment() {
                 viewModel.resetState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
-                            btnSendResetLink.isEnabled = true
-                            btnSendResetLink.text = "Send Reset Link"
+                            btnSendResetLink.setLoadingState(false, "Send Reset Link")
                         }
                         is UiState.Loading -> {
-                            btnSendResetLink.isEnabled = false
-                            btnSendResetLink.text = "Sending..."
+                            btnSendResetLink.setLoadingState(true, "Send Reset Link")
                         }
                         is UiState.Success -> {
                             Toast.makeText(
@@ -103,6 +107,7 @@ class ForgotPasswordFragment : Fragment() {
                             findNavController().navigateUp()
                         }
                         is UiState.Error -> {
+                            btnSendResetLink.setLoadingState(false, "Send Reset Link")
                             Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             viewModel.resetStates()
                         }

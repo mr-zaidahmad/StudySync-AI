@@ -17,6 +17,8 @@ import com.zaid.studysync.R
 import com.zaid.studysync.data.model.StudyRoom
 import com.zaid.studysync.ui.ai.AiAssistantFragment
 import com.zaid.studysync.ui.common.EmptyStateView
+import com.zaid.studysync.ui.common.SkeletonListView
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
 import com.zaid.studysync.utils.extractYouTubeVideoId
@@ -31,6 +33,7 @@ class DoubtTimelineFragment : Fragment() {
     private lateinit var layoutScrubTrack: View
     private lateinit var dividerTimelineMid: View
     private lateinit var rvDoubts: RecyclerView
+    private lateinit var skeletonDoubts: SkeletonListView
     private lateinit var emptyDoubts: EmptyStateView
     private lateinit var btnTimelineAskAi: View
     private lateinit var adapter: DoubtAdapter
@@ -54,8 +57,12 @@ class DoubtTimelineFragment : Fragment() {
         layoutScrubTrack = view.findViewById(R.id.layoutScrubTrack)
         dividerTimelineMid = view.findViewById(R.id.dividerTimelineMid)
         rvDoubts = view.findViewById(R.id.rvDoubts)
+        skeletonDoubts = view.findViewById(R.id.skeletonDoubts)
         emptyDoubts = view.findViewById(R.id.emptyDoubts)
         btnTimelineAskAi = view.findViewById(R.id.btnTimelineAskAi)
+
+        skeletonDoubts.configure(SkeletonListView.CardPreset.DOUBT, 4)
+        AnimationUtils.applyColoredShadow(btnTimelineAskAi, R.color.accent_violet)
 
         layoutScrubTrack.visibility = View.GONE
         dividerTimelineMid.visibility = View.GONE
@@ -121,14 +128,21 @@ class DoubtTimelineFragment : Fragment() {
                     viewModel.doubtsState.collect { state ->
                         when (state) {
                             is UiState.Loading, is UiState.Idle -> {
-                                rvDoubts.visibility = View.GONE
-                                emptyDoubts.showLoading("Loading doubt timeline...")
+                                AnimationUtils.crossFadeVisibility(
+                                    showView = skeletonDoubts,
+                                    rvDoubts,
+                                    emptyDoubts
+                                )
                             }
                             is UiState.Error -> {
-                                rvDoubts.visibility = View.GONE
                                 emptyDoubts.showError(
                                     message = state.message,
                                     onRetryClick = { viewModel.retry() }
+                                )
+                                AnimationUtils.crossFadeVisibility(
+                                    showView = emptyDoubts,
+                                    skeletonDoubts,
+                                    rvDoubts
                                 )
                             }
                             is UiState.Success -> {
@@ -142,16 +156,18 @@ class DoubtTimelineFragment : Fragment() {
                                 }
 
                                 if (doubts.isEmpty()) {
-                                    rvDoubts.visibility = View.GONE
                                     emptyDoubts.showEmpty(
                                         iconResId = R.drawable.ic_doubt_hand,
                                         title = "No doubts logged yet",
                                         message = "Questions you raise during live sessions will appear here on your timeline.",
                                         tileBgResId = R.drawable.bg_resource_label
                                     )
+                                    AnimationUtils.crossFadeVisibility(
+                                        showView = emptyDoubts,
+                                        skeletonDoubts,
+                                        rvDoubts
+                                    )
                                 } else {
-                                    emptyDoubts.hide()
-                                    rvDoubts.visibility = View.VISIBLE
                                     adapter.updateItems(
                                         doubts.map { d ->
                                             val timeLabel = TimeFormatter.formatVideoSeconds(d.videoTimestampSeconds)
@@ -173,6 +189,11 @@ class DoubtTimelineFragment : Fragment() {
                                                 roomName = d.roomName
                                             )
                                         }
+                                    )
+                                    AnimationUtils.crossFadeVisibility(
+                                        showView = rvDoubts,
+                                        skeletonDoubts,
+                                        emptyDoubts
                                     )
                                 }
                             }

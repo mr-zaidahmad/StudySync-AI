@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -15,6 +14,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.ui.common.HoldToConfirmDialog
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
 import kotlinx.coroutines.launch
@@ -71,6 +72,7 @@ class NoteDetailFragment : Fragment() {
         tvNoteDetailTimestampLabel = view.findViewById(R.id.tvNoteDetailTimestampLabel)
         tvNoteDetailBody = view.findViewById(R.id.tvNoteDetailBody)
         btnJumpToVideoNote = view.findViewById(R.id.btnJumpToVideoNote)
+        AnimationUtils.applyColoredShadow(btnJumpToVideoNote, R.color.secondary_emerald)
 
         noteId = arguments?.getString(ARG_NOTE_ID).orEmpty()
         roomId = arguments?.getString(ARG_ROOM_ID).orEmpty()
@@ -107,14 +109,14 @@ class NoteDetailFragment : Fragment() {
                 findNavController().navigateUp()
                 return@setOnClickListener
             }
-            AlertDialog.Builder(requireContext())
-                .setTitle("Delete Note")
-                .setMessage("Are you sure you want to delete this note?")
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Delete") { _, _ ->
-                    viewModel.deleteNote(noteId)
-                }
-                .show()
+            HoldToConfirmDialog.show(
+                context = requireContext(),
+                title = "Delete Note?",
+                message = "Press and hold to permanently remove this private study note.",
+                holdLabel = "Hold to Delete Note",
+                iconResId = R.drawable.ic_trash,
+                onConfirmed = { viewModel.deleteNote(noteId) }
+            )
         }
 
         btnJumpToVideoNote.setOnClickListener {

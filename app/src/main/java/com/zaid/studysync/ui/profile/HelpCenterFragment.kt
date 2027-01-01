@@ -11,7 +11,10 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import androidx.transition.AutoTransition
+import androidx.transition.TransitionManager
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 
 class HelpCenterFragment : Fragment() {
@@ -71,9 +74,23 @@ class HelpCenterFragment : Fragment() {
 
     private fun setupFaq(card: View, answer: TextView, chevron: ImageView) {
         card.setOnClickListener {
+            val container = card.parent as? ViewGroup
+            if (container != null) {
+                TransitionManager.beginDelayedTransition(
+                    container,
+                    AutoTransition().apply {
+                        duration = 200L
+                        interpolator = AnimationUtils.FAST_OUT_SLOW_IN
+                    }
+                )
+            }
             val expand = answer.visibility != View.VISIBLE
             answer.visibility = if (expand) View.VISIBLE else View.GONE
-            chevron.rotation = if (expand) 180f else 0f
+            chevron.animate()
+                .rotation(if (expand) 180f else 0f)
+                .setDuration(200L)
+                .setInterpolator(AnimationUtils.FAST_OUT_SLOW_IN)
+                .start()
         }
     }
 }

@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.attachInteractiveCardTilt
 
 data class DoubtUiItem(
     val id: String = "",
@@ -97,6 +98,7 @@ class DoubtAdapter(
             }
         }
 
+        holder.cardDoubt.attachInteractiveCardTilt()
         holder.cardDoubt.setOnClickListener {
             setSelectedIndex(holder.bindingAdapterPosition)
             onDoubtClick(item)

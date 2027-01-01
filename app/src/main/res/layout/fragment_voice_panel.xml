@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/dark_background"
     android:fillViewport="true"
+    android:overScrollMode="always"
     android:scrollbars="none">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -67,7 +68,7 @@
                     android:letterSpacing="0.04"
                     android:text="VOICE LIVE"
                     android:textColor="@color/text_white"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -113,6 +114,7 @@
             android:layout_marginTop="24dp"
             android:layout_marginEnd="20dp"
             android:nestedScrollingEnabled="false"
+            android:overScrollMode="always"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

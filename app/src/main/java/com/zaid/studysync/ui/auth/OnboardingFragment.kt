@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.PreferenceManager
 
 class OnboardingFragment : Fragment() {
@@ -60,6 +61,8 @@ class OnboardingFragment : Fragment() {
         btnOnboardingAction = view.findViewById(R.id.btnOnboardingAction)
 
         vpOnboarding.adapter = OnboardingAdapter(slides)
+        vpOnboarding.setPageTransformer(AnimationUtils.createOnboardingTiltTransformer())
+        vpOnboarding.overScrollMode = View.OVER_SCROLL_ALWAYS
 
         vpOnboarding.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
@@ -114,6 +117,7 @@ class OnboardingFragment : Fragment() {
             btnOnboardingAction.setTextColor(
                 ContextCompat.getColor(requireContext(), R.color.text_white)
             )
+            AnimationUtils.applyColoredShadow(btnOnboardingAction, R.color.primary_indigo)
         } else {
             btnOnboardingAction.text = "Next"
             btnOnboardingAction.backgroundTintList = ColorStateList.valueOf(

@@ -16,8 +16,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class RaiseDoubtDialog : DialogFragment() {
@@ -66,6 +69,9 @@ class RaiseDoubtDialog : DialogFragment() {
         btnCancelDoubt = view.findViewById(R.id.btnCancelDoubt)
         btnSubmitDoubt = view.findViewById(R.id.btnSubmitDoubt)
 
+        etDoubtQuestion.attachInputPolish(etDoubtQuestion)
+        AnimationUtils.applyColoredShadow(btnSubmitDoubt, R.color.primary_indigo)
+
         val currentSeconds = arguments?.getInt(
             ARG_TIMESTAMP_SECONDS,
             viewModel.currentPositionSeconds.toInt().coerceAtLeast(0)
@@ -97,16 +103,13 @@ class RaiseDoubtDialog : DialogFragment() {
                 viewModel.raiseDoubtState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
-                            btnSubmitDoubt.isEnabled = true
-                            btnSubmitDoubt.text = "Submit Doubt"
+                            btnSubmitDoubt.setLoadingState(false, "Submit Doubt")
                         }
                         is UiState.Loading -> {
-                            btnSubmitDoubt.isEnabled = false
-                            btnSubmitDoubt.text = "Saving..."
+                            btnSubmitDoubt.setLoadingState(true, "Submit Doubt")
                         }
                         is UiState.Success -> {
-                            btnSubmitDoubt.isEnabled = true
-                            btnSubmitDoubt.text = "Submit Doubt"
+                            btnSubmitDoubt.setLoadingState(false, "Submit Doubt")
                             Toast.makeText(
                                 requireContext(),
                                 "Doubt saved! AI explanation is generating...",
@@ -116,8 +119,7 @@ class RaiseDoubtDialog : DialogFragment() {
                             dismiss()
                         }
                         is UiState.Error -> {
-                            btnSubmitDoubt.isEnabled = true
-                            btnSubmitDoubt.text = "Submit Doubt"
+                            btnSubmitDoubt.setLoadingState(false, "Submit Doubt")
                             Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             viewModel.resetRaiseDoubtState()
                         }

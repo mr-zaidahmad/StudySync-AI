@@ -76,6 +76,27 @@
         </LinearLayout>
 
         <FrameLayout
+            android:id="@+id/btnDeleteDoubt"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_note_delete_circle"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnShareDoubt"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:contentDescription="Delete doubt"
+                android:src="@drawable/ic_trash" />
+        </FrameLayout>
+
+        <FrameLayout
             android:id="@+id/btnShareDoubt"
             android:layout_width="38dp"
             android:layout_height="38dp"
@@ -100,6 +121,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:overScrollMode="always"
         android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/layoutDoubtDetailFooter"
         app:layout_constraintEnd_toEndOf="parent"
@@ -133,7 +155,7 @@
                     android:letterSpacing="0.06"
                     android:text="TIMESTAMP"
                     android:textColor="@color/text_white_translucent"
-                    android:textSize="9sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -142,6 +164,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:includeFontPadding="false"
                     android:text="00:00"
                     android:textColor="@color/text_white"
@@ -182,11 +205,14 @@
                 android:layout_marginTop="10dp"
                 android:background="@drawable/bg_original_question"
                 android:fontFamily="@font/inter"
-                android:lineSpacingExtra="4dp"
-                android:padding="18dp"
+                android:lineSpacingMultiplier="1.35"
+                android:paddingStart="16dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="18dp"
                 android:text=""
                 android:textColor="@color/text_body"
-                android:textSize="14sp" />
+                android:textSize="15sp" />
 
             <!-- AI Explanation -->
             <TextView
@@ -246,8 +272,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/inter"
-                        android:lineSpacingExtra="4dp"
-                        android:textColor="@color/text_label"
+                        android:lineSpacingMultiplier="1.35"
+                        android:textColor="@color/text_body"
                         android:textSize="14sp" />
 
                     <TextView
@@ -256,8 +282,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:fontFamily="@font/inter"
-                        android:lineSpacingExtra="4dp"
-                        android:textColor="@color/text_label"
+                        android:lineSpacingMultiplier="1.35"
+                        android:textColor="@color/text_body"
                         android:textSize="14sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -266,9 +292,11 @@
                         android:layout_height="40dp"
                         android:layout_marginTop="14dp"
                         android:backgroundTint="@color/accent_violet"
+                        android:ellipsize="end"
                         android:fontFamily="@font/inter"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
+                        android:maxLines="1"
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp"
                         android:text="Generate AI Answer"
@@ -320,9 +348,11 @@
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:backgroundTint="@color/primary_indigo"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
             android:text="Jump to This Point in Video"
             android:textAllCaps="false"
             android:textColor="@color/text_white"

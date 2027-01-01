@@ -39,6 +39,7 @@
             android:id="@+id/tvActiveRoomTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:includeFontPadding="false"
             android:maxLines="2"
@@ -52,11 +53,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:includeFontPadding="false"
+            android:maxLines="1"
             android:text=""
             android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
         <!-- Avatars + Count + LIVE -->
         <LinearLayout
@@ -96,10 +99,11 @@
                 android:layout_marginStart="-6dp"
                 android:background="@drawable/bg_badge_live_count"
                 android:fontFamily="@font/inter"
+                android:fontFeatureSettings="tnum, zero"
                 android:gravity="center"
                 android:text=""
                 android:textColor="@color/text_secondary"
-                android:textSize="9sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -111,7 +115,7 @@
                 android:letterSpacing="0.04"
                 android:text="LIVE"
                 android:textColor="@color/secondary_emerald"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
         </LinearLayout>

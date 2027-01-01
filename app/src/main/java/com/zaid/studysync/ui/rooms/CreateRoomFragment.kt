@@ -25,8 +25,11 @@ import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
 import com.zaid.studysync.data.repository.YouTubePreview
 import com.zaid.studysync.ui.session.RoomActivity
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import com.zaid.studysync.utils.extractYouTubeVideoId
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class CreateRoomFragment : Fragment() {
@@ -76,6 +79,11 @@ class CreateRoomFragment : Fragment() {
         rvFriendSearchResults = view.findViewById(R.id.rvFriendSearchResults)
         rvInvitedFriends = view.findViewById(R.id.rvInvitedFriends)
         btnCreateStudyRoom = view.findViewById(R.id.btnCreateStudyRoom)
+
+        etRoomName.attachInputPolish()
+        etLectureUrl.attachInputPolish()
+        etSearchFriends.attachInputPolish()
+        AnimationUtils.applyColoredShadow(btnCreateStudyRoom, R.color.primary_indigo)
 
         friendsAdapter = InviteFriendsAdapter(mutableListOf()) { friend ->
             friendsAdapter.removeFriend(friend)
@@ -243,17 +251,14 @@ class CreateRoomFragment : Fragment() {
                     viewModel.createRoomState.collect { state ->
                         when (state) {
                             is UiState.Idle -> {
-                                btnCreateStudyRoom.isEnabled = true
-                                btnCreateStudyRoom.text = "Create Study Room"
+                                btnCreateStudyRoom.setLoadingState(false, "Create Study Room")
                             }
                             is UiState.Loading -> {
-                                btnCreateStudyRoom.isEnabled = false
-                                btnCreateStudyRoom.text = "Creating Room..."
+                                btnCreateStudyRoom.setLoadingState(true, "Create Study Room")
                             }
                             is UiState.Success -> {
                                 val room = state.data
-                                btnCreateStudyRoom.isEnabled = true
-                                btnCreateStudyRoom.text = "Create Study Room"
+                                btnCreateStudyRoom.setLoadingState(false, "Create Study Room")
                                 viewModel.resetCreateRoomState()
 
                                 val intent = Intent(requireContext(), RoomActivity::class.java).apply {
@@ -266,8 +271,7 @@ class CreateRoomFragment : Fragment() {
                                 findNavController().navigateUp()
                             }
                             is UiState.Error -> {
-                                btnCreateStudyRoom.isEnabled = true
-                                btnCreateStudyRoom.text = "Create Study Room"
+                                btnCreateStudyRoom.setLoadingState(false, "Create Study Room")
                                 Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                                 viewModel.resetCreateRoomState()
                             }

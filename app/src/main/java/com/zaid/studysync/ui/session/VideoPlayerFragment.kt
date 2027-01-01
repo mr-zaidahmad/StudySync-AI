@@ -38,7 +38,9 @@ import com.zaid.studysync.manager.PlaybackSyncState
 import com.zaid.studysync.manager.VoiceConnectionState
 import com.zaid.studysync.ui.ai.AiAssistantFragment
 import com.zaid.studysync.ui.common.ConnectionBanner
+import com.zaid.studysync.ui.common.HoldToConfirmDialog
 import com.zaid.studysync.ui.common.PermissionExplainerDialog
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 import com.zaid.studysync.utils.PermissionHelper
 import com.zaid.studysync.utils.TimeFormatter
@@ -338,6 +340,7 @@ class VideoPlayerFragment : Fragment() {
 
         btnToolbarMic.setOnClickListener {
             if (viewModel.isVoiceActive()) {
+                AnimationUtils.playToggleSquash(frameToolbarMicBg)
                 viewModel.toggleVoiceMute()
             } else {
                 requestMicPermissionAndJoinVoice()
@@ -392,7 +395,18 @@ class VideoPlayerFragment : Fragment() {
         }
 
         btnToolbarLeave.setOnClickListener {
-            viewModel.leaveOrEndRoom(isHostUser)
+            if (isHostUser) {
+                HoldToConfirmDialog.show(
+                    context = requireContext(),
+                    title = "End Live Session?",
+                    message = "You are the host. Press and hold to end this study session for all participants.",
+                    holdLabel = "Hold to End Session",
+                    iconResId = R.drawable.ic_call_end,
+                    onConfirmed = { viewModel.leaveOrEndRoom(true) }
+                )
+            } else {
+                viewModel.leaveOrEndRoom(false)
+            }
         }
     }
 

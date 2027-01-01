@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/screen_background"
     android:fillViewport="true"
+    android:overScrollMode="always"
     android:scrollbars="none">
 
     <LinearLayout
@@ -61,7 +62,7 @@
             android:letterSpacing="0.06"
             android:text="FREQUENTLY ASKED QUESTIONS"
             android:textColor="@color/text_muted"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <!-- FAQ 1 -->
@@ -107,7 +108,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:fontFamily="@font/inter"
-                android:lineSpacingExtra="3dp"
+                android:lineSpacingMultiplier="1.35"
                 android:text="From Home, tap Create Room, name your session, paste a YouTube link, and tap Preview before creating. Share the generated 6-digit code with classmates so they can join from the Join Room screen."
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
@@ -157,7 +158,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:fontFamily="@font/inter"
-                android:lineSpacingExtra="3dp"
+                android:lineSpacingMultiplier="1.35"
                 android:text="Members wait in the Room Lobby while the host confirms everyone has arrived. As soon as the host taps Start Session, everyone in the lobby enters the live room automatically."
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
@@ -207,7 +208,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:fontFamily="@font/inter"
-                android:lineSpacingExtra="3dp"
+                android:lineSpacingMultiplier="1.35"
                 android:text="During a session you can raise a doubt with the Doubt button—every question is saved in the Timeline tab for group members. Private Notes are visible only to you and can be managed from Profile > Notes."
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
@@ -257,7 +258,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:fontFamily="@font/inter"
-                android:lineSpacingExtra="3dp"
+                android:lineSpacingMultiplier="1.35"
                 android:text="Open Profile > Settings and select Light, Dark, or System under Appearance. Your preference is saved automatically across restarts."
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
@@ -272,7 +273,7 @@
             android:letterSpacing="0.06"
             android:text="STILL NEED HELP?"
             android:textColor="@color/text_muted"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <com.google.android.material.button.MaterialButton
@@ -281,9 +282,11 @@
             android:layout_height="54dp"
             android:layout_marginTop="12dp"
             android:backgroundTint="@color/primary_indigo"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
             android:text="Contact Support"
             android:textAllCaps="false"
             android:textColor="@color/text_white"

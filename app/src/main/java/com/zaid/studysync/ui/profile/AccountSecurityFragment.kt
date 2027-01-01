@@ -16,9 +16,12 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.PreferenceManager
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import com.zaid.studysync.utils.isValidPassword
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class AccountSecurityFragment : Fragment() {
@@ -47,6 +50,11 @@ class AccountSecurityFragment : Fragment() {
         etNewPassword = view.findViewById(R.id.etNewPassword)
         etConfirmPassword = view.findViewById(R.id.etConfirmPassword)
         btnChangePassword = view.findViewById(R.id.btnChangePassword)
+
+        etCurrentPassword.attachInputPolish()
+        etNewPassword.attachInputPolish()
+        etConfirmPassword.attachInputPolish()
+        AnimationUtils.applyColoredShadow(btnChangePassword, R.color.primary_indigo)
 
         val email = viewModel.getCurrentEmail().ifBlank {
             PreferenceManager(requireContext()).getUserEmail()
@@ -111,16 +119,13 @@ class AccountSecurityFragment : Fragment() {
                 viewModel.passwordState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
-                            btnChangePassword.isEnabled = true
-                            btnChangePassword.text = "Update Password"
+                            btnChangePassword.setLoadingState(false, "Update Password")
                         }
                         is UiState.Loading -> {
-                            btnChangePassword.isEnabled = false
-                            btnChangePassword.text = "Updating..."
+                            btnChangePassword.setLoadingState(true, "Update Password")
                         }
                         is UiState.Success -> {
-                            btnChangePassword.isEnabled = true
-                            btnChangePassword.text = "Update Password"
+                            btnChangePassword.setLoadingState(false, "Update Password")
                             etCurrentPassword.text.clear()
                             etNewPassword.text.clear()
                             etConfirmPassword.text.clear()
@@ -132,8 +137,7 @@ class AccountSecurityFragment : Fragment() {
                             viewModel.resetPasswordState()
                         }
                         is UiState.Error -> {
-                            btnChangePassword.isEnabled = true
-                            btnChangePassword.text = "Update Password"
+                            btnChangePassword.setLoadingState(false, "Update Password")
                             Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             viewModel.resetPasswordState()
                         }

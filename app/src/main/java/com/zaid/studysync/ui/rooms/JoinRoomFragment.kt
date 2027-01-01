@@ -17,8 +17,10 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
 import com.zaid.studysync.ui.session.RoomActivity
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class JoinRoomFragment : Fragment() {
@@ -46,6 +48,7 @@ class JoinRoomFragment : Fragment() {
         btnBack = view.findViewById(R.id.btnBackJoinRoom)
         tvJoinRoomError = view.findViewById(R.id.tvJoinRoomError)
         btnJoinRoomConfirm = view.findViewById(R.id.btnJoinRoomConfirm)
+        AnimationUtils.applyColoredShadow(btnJoinRoomConfirm, R.color.primary_indigo)
         pinBoxes = listOf(
             view.findViewById(R.id.tvPin0),
             view.findViewById(R.id.tvPin1),
@@ -112,12 +115,11 @@ class JoinRoomFragment : Fragment() {
                 viewModel.joinRoomState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
-                            btnJoinRoomConfirm.text = "Join Room"
+                            btnJoinRoomConfirm.setLoadingState(false, "Join Room")
                             renderPinBoxes()
                         }
                         is UiState.Loading -> {
-                            btnJoinRoomConfirm.isEnabled = false
-                            btnJoinRoomConfirm.text = "Joining..."
+                            btnJoinRoomConfirm.setLoadingState(true, "Join Room")
                         }
                         is UiState.Success -> {
                             val room = state.data
@@ -135,7 +137,7 @@ class JoinRoomFragment : Fragment() {
                             findNavController().navigateUp()
                         }
                         is UiState.Error -> {
-                            btnJoinRoomConfirm.text = "Join Room"
+                            btnJoinRoomConfirm.setLoadingState(false, "Join Room")
                             renderPinBoxes()
                             tvJoinRoomError.text = state.message
                             tvJoinRoomError.visibility = View.VISIBLE

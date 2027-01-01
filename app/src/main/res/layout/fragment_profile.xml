@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/screen_background"
     android:fillViewport="true"
+    android:overScrollMode="always"
     android:scrollbars="none">
 
     <LinearLayout
@@ -65,9 +66,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:includeFontPadding="false"
             android:letterSpacing="0.02"
+            android:maxLines="1"
             android:text=""
             android:textColor="@color/text_primary"
             android:textSize="20sp"
@@ -112,6 +115,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:includeFontPadding="false"
                     android:text="0"
                     android:textColor="@color/primary_indigo"
@@ -127,7 +131,7 @@
                     android:letterSpacing="0.06"
                     android:text="ROOMS"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -153,6 +157,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:includeFontPadding="false"
                     android:text="0"
                     android:textColor="@color/secondary_emerald"
@@ -168,7 +173,7 @@
                     android:letterSpacing="0.06"
                     android:text="NOTES"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -193,6 +198,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:includeFontPadding="false"
                     android:text="0"
                     android:textColor="@color/accent_violet"
@@ -208,7 +214,7 @@
                     android:letterSpacing="0.06"
                     android:text="DOUBTS"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>

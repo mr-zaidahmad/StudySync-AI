@@ -3,40 +3,41 @@
     <!-- Brand Soft Tints (Dark Mode) -->
     <color name="primary_indigo_light">#1E2448</color>
     <color name="primary_indigo_soft">#312E81</color>
-    <color name="secondary_emerald_light">#122B27</color>
-    <color name="accent_violet_light">#251D3D</color>
+    <color name="secondary_emerald_light">#064E3B</color>
+    <color name="accent_violet_light">#2E1065</color>
 
-    <!-- General UI Colors (Dark Mode) -->
-    <color name="screen_background">#0B1120</color>
-    <color name="screen_background_subtle">#111827</color>
-    <color name="card_background">#161F30</color>
-    <color name="card_border">#27354A</color>
-    <color name="divider_color">#27354A</color>
+    <!-- Cohesive Slate Neutral Scale (Dark Mode) -->
+    <color name="screen_background">#0F172A</color>
+    <color name="screen_background_subtle">#0F172A</color>
+    <color name="card_background">#1E293B</color>
+    <color name="card_border">#334155</color>
+    <color name="divider_color">#334155</color>
 
-    <!-- Text Colors (Dark Mode) -->
+    <!-- Text Colors (Dark Mode - WCAG AA on #0F172A / #1E293B) -->
     <color name="text_primary">#F8FAFC</color>
-    <color name="text_secondary">#94A3B8</color>
-    <color name="text_body">#CBD5E1</color>
+    <color name="text_body">#E2E8F0</color>
     <color name="text_label">#CBD5E1</color>
+    <color name="text_secondary">#94A3B8</color>
     <color name="text_muted">#94A3B8</color>
 
-    <!-- Input Fields (Dark Mode) -->
+    <!-- Input Fields (Dark Mode - Slate Scale) -->
     <color name="input_background">#1E293B</color>
-    <color name="input_border">#27354A</color>
+    <color name="input_border">#334155</color>
     <color name="checkbox_border">#475569</color>
-    <color name="input_placeholder">#64748B</color>
+    <color name="input_placeholder">#94A3B8</color>
     <color name="input_icon">#94A3B8</color>
 
-    <!-- Buttons (Dark Mode) -->
+    <!-- Buttons -->
     <color name="button_secondary_bg">#1E293B</color>
     <color name="button_secondary_text">#F8FAFC</color>
     <color name="button_disabled_bg">#1E293B</color>
     <color name="button_disabled_text">#64748B</color>
+    <color name="ripple_indigo">#336366F1</color>
 
-    <!-- Badges & Status (Dark Mode) -->
-    <color name="badge_active_bg">#123326</color>
+    <!-- Badges & Status -->
+    <color name="badge_active_bg">#064E3B</color>
     <color name="badge_active_text">#34D399</color>
-    <color name="badge_host_bg">#281D45</color>
+    <color name="badge_host_bg">#2E1065</color>
     <color name="badge_host_text">#C4B5FD</color>
     <color name="badge_status_bg">#1E293B</color>
     <color name="badge_status_text">#94A3B8</color>
@@ -49,14 +50,14 @@
     <!-- Adaptive Surface & Tint Tokens (Dark Mode) -->
     <color name="primary_indigo_text_accent">#818CF8</color>
     <color name="segmented_active_bg">#334155</color>
-    <color name="indigo_surface_subtle">#171F3A</color>
-    <color name="ai_pill_bg">#251D3D</color>
-    <color name="ai_card_border">#3B2E58</color>
-    <color name="doubt_selected_border">#5B3E96</color>
-    <color name="ai_avatar_light_bg">#1E2448</color>
-    <color name="ai_soft_tile_bg">#251D3D</color>
+    <color name="indigo_surface_subtle">#1E293B</color>
+    <color name="ai_pill_bg">#2E1065</color>
+    <color name="ai_card_border">#334155</color>
+    <color name="doubt_selected_border">#6D28D9</color>
+    <color name="ai_avatar_light_bg">#1E293B</color>
+    <color name="ai_soft_tile_bg">#2E1065</color>
     <color name="warning_amber_tile_bg">#332818</color>
-    <color name="match_badge_border">#164E3B</color>
+    <color name="match_badge_border">#065F46</color>
     <color name="logout_card_bg">#2B141B</color>
-    <color name="logout_card_border">#521E2C</color>
+    <color name="logout_card_border">#7F1D1D</color>
 </resources>

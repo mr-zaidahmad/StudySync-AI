@@ -12,10 +12,18 @@
         tools:layout="@layout/fragment_room_lobby">
         <action
             android:id="@+id/action_lobby_to_participants"
-            app:destination="@id/participantsFragment" />
+            app:destination="@id/participantsFragment"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
         <action
             android:id="@+id/action_lobby_to_videoPlayer"
-            app:destination="@id/videoPlayerFragment" />
+            app:destination="@id/videoPlayerFragment"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
     </fragment>
 
     <fragment
@@ -31,13 +39,25 @@
         tools:layout="@layout/fragment_video_player">
         <action
             android:id="@+id/action_videoPlayer_to_participants"
-            app:destination="@id/participantsFragment" />
+            app:destination="@id/participantsFragment"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
         <action
             android:id="@+id/action_videoPlayer_to_voicePanel"
-            app:destination="@id/voicePanelFragment" />
+            app:destination="@id/voicePanelFragment"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
         <action
             android:id="@+id/action_videoPlayer_to_aiAssistant"
-            app:destination="@id/aiAssistantFragment" />
+            app:destination="@id/aiAssistantFragment"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
     </fragment>
 
     <fragment
@@ -53,7 +73,11 @@
         tools:layout="@layout/fragment_ai_assistant">
         <action
             android:id="@+id/action_aiAssistant_to_resources"
-            app:destination="@id/resourcesFragment" />
+            app:destination="@id/resourcesFragment"
+            app:enterAnim="@anim/nav_enter"
+            app:exitAnim="@anim/nav_exit"
+            app:popEnterAnim="@anim/nav_pop_enter"
+            app:popExitAnim="@anim/nav_pop_exit" />
     </fragment>
 
     <fragment

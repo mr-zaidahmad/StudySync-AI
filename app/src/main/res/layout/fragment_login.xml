@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/screen_background"
     android:fillViewport="true"
+    android:overScrollMode="always"
     android:scrollbars="none">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -175,9 +176,11 @@
             android:layout_height="54dp"
             android:layout_marginTop="24dp"
             android:backgroundTint="@color/primary_indigo"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
             android:text="Log In"
             android:textAllCaps="false"
             android:textColor="@color/text_white"

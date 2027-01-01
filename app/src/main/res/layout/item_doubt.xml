@@ -30,7 +30,7 @@
             android:includeFontPadding="false"
             android:text="MIN"
             android:textColor="@color/text_muted"
-            android:textSize="9sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <TextView
@@ -39,6 +39,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="@font/inter"
+            android:fontFeatureSettings="tnum, zero"
             android:includeFontPadding="false"
             android:text=""
             android:textColor="@color/accent_violet"
@@ -59,8 +60,10 @@
             android:id="@+id/tvDoubtTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:includeFontPadding="false"
+            android:maxLines="2"
             android:text=""
             android:textColor="@color/text_primary"
             android:textSize="15sp"
@@ -77,7 +80,7 @@
             android:maxLines="2"
             android:text=""
             android:textColor="@color/text_secondary"
-            android:textSize="12sp"
+            android:textSize="13sp"
             android:textStyle="italic" />
     </LinearLayout>
 

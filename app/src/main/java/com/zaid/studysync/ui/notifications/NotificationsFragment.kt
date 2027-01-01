@@ -15,7 +15,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.zaid.studysync.R
 import com.zaid.studysync.ui.common.EmptyStateView
+import com.zaid.studysync.ui.common.SkeletonListView
 import com.zaid.studysync.ui.session.RoomActivity
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
@@ -26,6 +28,7 @@ class NotificationsFragment : Fragment() {
     private val viewModel: NotificationsViewModel by viewModels()
 
     private lateinit var rvNotifications: RecyclerView
+    private lateinit var skeletonNotifications: SkeletonListView
     private lateinit var emptyNotifications: EmptyStateView
     private lateinit var adapter: NotificationAdapter
 
@@ -41,7 +44,10 @@ class NotificationsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         rvNotifications = view.findViewById(R.id.rvNotifications)
+        skeletonNotifications = view.findViewById(R.id.skeletonNotifications)
         emptyNotifications = view.findViewById(R.id.emptyNotifications)
+
+        skeletonNotifications.configure(SkeletonListView.CardPreset.NOTIFICATION, 4)
 
         adapter = NotificationAdapter(
             rows = mutableListOf(),
@@ -82,30 +88,38 @@ class NotificationsFragment : Fragment() {
                     viewModel.notificationsState.collect { state ->
                         when (state) {
                             is UiState.Loading, is UiState.Idle -> {
-                                rvNotifications.visibility = View.GONE
-                                emptyNotifications.showLoading("Loading notifications...")
+                                AnimationUtils.crossFadeVisibility(
+                                    showView = skeletonNotifications,
+                                    rvNotifications,
+                                    emptyNotifications
+                                )
                             }
                             is UiState.Error -> {
-                                rvNotifications.visibility = View.GONE
                                 emptyNotifications.showError(
                                     message = state.message,
                                     onRetryClick = { viewModel.retry() }
+                                )
+                                AnimationUtils.crossFadeVisibility(
+                                    showView = emptyNotifications,
+                                    skeletonNotifications,
+                                    rvNotifications
                                 )
                             }
                             is UiState.Success -> {
                                 val list = state.data
                                 if (list.isEmpty()) {
-                                    rvNotifications.visibility = View.GONE
                                     emptyNotifications.showEmpty(
                                         iconResId = R.drawable.ic_bell,
                                         title = "No notifications yet",
                                         message = "Study room invites and updates will appear here."
                                     )
                                     adapter.updateRows(emptyList())
+                                    AnimationUtils.crossFadeVisibility(
+                                        showView = emptyNotifications,
+                                        skeletonNotifications,
+                                        rvNotifications
+                                    )
                                 } else {
-                                    emptyNotifications.hide()
-                                    rvNotifications.visibility = View.VISIBLE
-
                                     val unread = list.filter { !it.read }
                                     val earlier = list.filter { it.read }
                                     val rows = mutableListOf<NotificationRow>()
@@ -119,6 +133,11 @@ class NotificationsFragment : Fragment() {
                                         earlier.forEach { n -> rows.add(mapToUiRow(n)) }
                                     }
                                     adapter.updateRows(rows)
+                                    AnimationUtils.crossFadeVisibility(
+                                        showView = rvNotifications,
+                                        skeletonNotifications,
+                                        emptyNotifications
+                                    )
                                 }
                             }
                         }

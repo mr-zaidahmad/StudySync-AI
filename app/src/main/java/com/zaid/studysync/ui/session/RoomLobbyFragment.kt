@@ -26,6 +26,8 @@ import com.bumptech.glide.Glide
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
 import com.zaid.studysync.ui.common.EmptyStateView
+import com.zaid.studysync.ui.common.HoldToConfirmDialog
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 import com.zaid.studysync.utils.UiState
 import kotlinx.coroutines.launch
@@ -78,6 +80,7 @@ class RoomLobbyFragment : Fragment() {
         tvLobbyStatusSubtitle = view.findViewById(R.id.tvLobbyStatusSubtitle)
         btnStartSession = view.findViewById(R.id.btnStartSession)
         btnLeaveLobby = view.findViewById(R.id.btnLeaveLobby)
+        AnimationUtils.applyColoredShadow(btnStartSession, R.color.primary_indigo)
 
         val initialTitle = activity?.intent?.getStringExtra(RoomActivity.EXTRA_ROOM_TITLE).orEmpty()
         currentRoomCode = activity?.intent?.getStringExtra(RoomActivity.EXTRA_ROOM_CODE).orEmpty()
@@ -137,8 +140,17 @@ class RoomLobbyFragment : Fragment() {
         btnLeaveLobby.setOnClickListener {
             if (isRoomEnded) {
                 requireActivity().finish()
+            } else if (isHostUser) {
+                HoldToConfirmDialog.show(
+                    context = requireContext(),
+                    title = "End Study Room?",
+                    message = "You are the host. Press and hold to end this waiting room for everyone.",
+                    holdLabel = "Hold to End Room",
+                    iconResId = R.drawable.ic_call_end,
+                    onConfirmed = { viewModel.leaveOrEndRoom(true) }
+                )
             } else {
-                viewModel.leaveOrEndRoom(isHostUser)
+                viewModel.leaveOrEndRoom(false)
             }
         }
 

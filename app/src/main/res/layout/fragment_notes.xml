@@ -15,16 +15,37 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="12dp"
+        android:ellipsize="end"
         android:fontFamily="@font/inter"
         android:includeFontPadding="false"
+        android:maxLines="1"
         android:text="My Notes"
         android:textColor="@color/text_primary"
         android:textSize="26sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@id/btnAddNote"
-        app:layout_constraintEnd_toStartOf="@id/btnAddNote"
+        app:layout_constraintEnd_toStartOf="@id/btnToggleSearchNotes"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/btnAddNote" />
+
+    <FrameLayout
+        android:id="@+id/btnToggleSearchNotes"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_back_button"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintEnd_toStartOf="@id/btnAddNote"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="Search notes"
+            android:src="@drawable/ic_search" />
+    </FrameLayout>
 
     <FrameLayout
         android:id="@+id/btnAddNote"
@@ -45,20 +66,21 @@
             app:tint="@color/primary_indigo_text_accent" />
     </FrameLayout>
 
-    <!-- Search Bar -->
+    <!-- Collapsible Search Bar (Unrolls smoothly via TransitionManager) -->
     <LinearLayout
         android:id="@+id/layoutSearchNotes"
         android:layout_width="0dp"
         android:layout_height="48dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:background="@drawable/bg_search_box"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="14dp"
-        android:paddingEnd="14dp"
+        android:paddingEnd="10dp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvNotesTitle">
+        app:layout_constraintTop_toBottomOf="@id/btnAddNote">
 
         <ImageView
             android:layout_width="18dp"
@@ -81,6 +103,16 @@
             android:textColor="@color/text_primary"
             android:textColorHint="@color/input_placeholder"
             android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/btnCloseSearchNotes"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:clickable="true"
+            android:contentDescription="Close search"
+            android:focusable="true"
+            android:padding="5dp"
+            android:src="@drawable/ic_close" />
     </LinearLayout>
 
     <!-- Notes List -->
@@ -90,8 +122,19 @@
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
         android:clipToPadding="false"
+        android:overScrollMode="always"
         android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutSearchNotes" />
+
+    <com.zaid.studysync.ui.common.SkeletonListView
+        android:id="@+id/skeletonNotes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/layoutSearchNotes" />

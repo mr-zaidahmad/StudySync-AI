@@ -36,6 +36,11 @@ class TimelineViewModel : ViewModel() {
     private val _aiGenState = MutableStateFlow<UiState<Unit>>(UiState.Idle)
     val aiGenState: StateFlow<UiState<Unit>> = _aiGenState
 
+    private val _deleteDoubtState = MutableStateFlow<UiState<Unit>>(UiState.Idle)
+    val deleteDoubtState: StateFlow<UiState<Unit>> = _deleteDoubtState
+
+    fun getCurrentUid(): String = authRepository.currentUser?.uid.orEmpty()
+
     private var roomsJob: Job? = null
     private var doubtsJob: Job? = null
     private var detailJob: Job? = null
@@ -143,6 +148,25 @@ class TimelineViewModel : ViewModel() {
     fun retryGenerateExplanation(doubt: Doubt) {
         if (_aiGenState.value is UiState.Loading) return
         generateExplanationInternal(doubt, persistToFirestore = doubt.id.isNotBlank())
+    }
+
+    fun deleteDoubt(doubtId: String) {
+        if (doubtId.isBlank()) {
+            _deleteDoubtState.value = UiState.Error("Invalid doubt reference.")
+            return
+        }
+        viewModelScope.launch {
+            _deleteDoubtState.value = UiState.Loading
+            val res = doubtRepository.deleteDoubt(doubtId)
+            _deleteDoubtState.value = res.fold(
+                onSuccess = { UiState.Success(Unit) },
+                onFailure = { UiState.Error(it.message ?: "Could not delete doubt.") }
+            )
+        }
+    }
+
+    fun resetDeleteDoubtState() {
+        _deleteDoubtState.value = UiState.Idle
     }
 
     private fun generateExplanationInternal(doubt: Doubt, persistToFirestore: Boolean) {

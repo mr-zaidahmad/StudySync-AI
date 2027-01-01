@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.attachInteractiveCardTilt
 
 data class NoteUiItem(
     val id: String = "",
@@ -43,6 +44,7 @@ class NotesAdapter(
         holder.tvDate.text = item.dateLabel
         holder.tvTitle.text = item.title
         holder.tvSnippet.text = item.content
+        holder.cardNoteItem.attachInteractiveCardTilt()
         holder.cardNoteItem.setOnClickListener { onNoteClick(item) }
     }
 

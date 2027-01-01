@@ -23,10 +23,13 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.PreferenceManager
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import com.zaid.studysync.utils.isValidEmail
 import com.zaid.studysync.utils.isValidPassword
+import com.zaid.studysync.utils.setLoadingState
 import kotlinx.coroutines.launch
 
 class SignUpFragment : Fragment() {
@@ -59,6 +62,11 @@ class SignUpFragment : Fragment() {
         tvTermsText = view.findViewById(R.id.tvTermsText)
         btnSignUp = view.findViewById(R.id.btnSignUp)
         tvGoToLogin = view.findViewById(R.id.tvGoToLogin)
+
+        etSignUpFullName.attachInputPolish()
+        etSignUpEmail.attachInputPolish()
+        etSignUpPassword.attachInputPolish()
+        AnimationUtils.applyColoredShadow(btnSignUp, R.color.primary_indigo)
 
         styleTermsText()
 
@@ -129,12 +137,10 @@ class SignUpFragment : Fragment() {
                 viewModel.signUpState.collect { state ->
                     when (state) {
                         is UiState.Idle -> {
-                            btnSignUp.isEnabled = true
-                            btnSignUp.text = "Sign Up"
+                            btnSignUp.setLoadingState(false, "Sign Up")
                         }
                         is UiState.Loading -> {
-                            btnSignUp.isEnabled = false
-                            btnSignUp.text = "Creating account..."
+                            btnSignUp.setLoadingState(true, "Sign Up")
                         }
                         is UiState.Success -> {
                             val user = viewModel.currentUserProfile
@@ -151,6 +157,7 @@ class SignUpFragment : Fragment() {
                             findNavController().navigate(R.id.action_signUp_to_profileSetup)
                         }
                         is UiState.Error -> {
+                            btnSignUp.setLoadingState(false, "Sign Up")
                             Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             viewModel.resetStates()
                         }

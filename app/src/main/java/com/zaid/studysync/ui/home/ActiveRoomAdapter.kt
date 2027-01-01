@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.android.material.imageview.ShapeableImageView
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.attachInteractiveCardTilt
 
 data class ActiveRoomUiItem(
     val id: String = "",
@@ -63,6 +64,7 @@ class ActiveRoomAdapter(
         holder.tvExtraMembers.text = "+${(item.memberCount - 2).coerceAtLeast(0)}"
         holder.tvLiveBadge.visibility = if (item.isLive) View.VISIBLE else View.GONE
 
+        holder.itemView.attachInteractiveCardTilt()
         holder.itemView.setOnClickListener { onRoomClick(item) }
     }
 

@@ -115,9 +115,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:text="00:00"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <View
@@ -142,9 +143,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:text="04:12"
                     android:textColor="@color/accent_violet"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <View
@@ -166,9 +168,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:text="08:30"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <View
@@ -193,9 +196,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:text="12:45"
                     android:textColor="@color/accent_violet"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <View
@@ -217,9 +221,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter"
+                    android:fontFeatureSettings="tnum, zero"
                     android:text="15:00"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <View
@@ -246,11 +251,24 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
+        android:overScrollMode="always"
         android:paddingStart="20dp"
         android:paddingTop="18dp"
         android:paddingEnd="20dp"
         android:paddingBottom="88dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/dividerTimelineMid" />
+
+    <com.zaid.studysync.ui.common.SkeletonListView
+        android:id="@+id/skeletonDoubts"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="20dp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/dividerTimelineMid" />

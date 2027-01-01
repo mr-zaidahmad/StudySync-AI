@@ -8,10 +8,12 @@ import android.text.style.UnderlineSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.zaid.studysync.R
+import com.zaid.studysync.utils.AnimationUtils
 
 sealed class AiChatItem {
     data class User(
@@ -49,6 +51,7 @@ class AiChatAdapter(
         val layoutAiRow: View = itemView.findViewById(R.id.layoutAiRow)
         val tvAiMessage: TextView = itemView.findViewById(R.id.tvAiMessage)
         val btnSaveToTimeline: View = itemView.findViewById(R.id.btnSaveToTimeline)
+        val ivSaveIcon: ImageView = itemView.findViewById(R.id.ivSaveToTimelineIcon)
         val tvSaveLabel: TextView = itemView.findViewById(R.id.tvSaveToTimelineLabel)
         val layoutThinking: View = itemView.findViewById(R.id.layoutThinking)
     }
@@ -88,8 +91,9 @@ class AiChatAdapter(
                 if (item.isSaved) {
                     vh.tvSaveLabel.text = "Saved to Timeline"
                     vh.tvSaveLabel.setTextColor(
-                        ContextCompat.getColor(context, R.color.secondary_emerald_dark)
+                        ContextCompat.getColor(context, R.color.accent_violet)
                     )
+                    vh.btnSaveToTimeline.setBackgroundResource(R.drawable.bg_ai_explained_pill)
                     vh.btnSaveToTimeline.isEnabled = false
                     vh.btnSaveToTimeline.setOnClickListener(null)
                 } else {
@@ -97,8 +101,10 @@ class AiChatAdapter(
                     vh.tvSaveLabel.setTextColor(
                         ContextCompat.getColor(context, R.color.text_label)
                     )
+                    vh.btnSaveToTimeline.setBackgroundResource(R.drawable.bg_outline_white_12)
                     vh.btnSaveToTimeline.isEnabled = true
                     vh.btnSaveToTimeline.setOnClickListener {
+                        AnimationUtils.playLiquidSavePop(vh.btnSaveToTimeline, vh.ivSaveIcon)
                         onSaveToTimelineClick(item)
                     }
                 }

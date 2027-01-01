@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
-import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -23,7 +22,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.zaid.studysync.R
 import com.zaid.studysync.ui.common.EmptyStateView
+import com.zaid.studysync.utils.AnchoredMenuItem
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import kotlinx.coroutines.launch
 
 class AiAssistantFragment : Fragment() {
@@ -82,6 +84,9 @@ class AiAssistantFragment : Fragment() {
         btnAiMic = view.findViewById(R.id.btnAiMic)
         btnAiSend = view.findViewById(R.id.btnAiSend)
 
+        etAiMessage.attachInputPolish()
+        AnimationUtils.applyColoredShadow(btnAiSend, R.color.accent_violet)
+
         viewModel.setLectureContext(
             roomId = arguments?.getString(ARG_ROOM_ID).orEmpty(),
             roomName = arguments?.getString(ARG_ROOM_NAME).orEmpty(),
@@ -105,17 +110,21 @@ class AiAssistantFragment : Fragment() {
         }
 
         btnAiMenu.setOnClickListener { anchor ->
-            val popup = PopupMenu(requireContext(), anchor)
-            popup.menu.add(0, 1, 0, "Recommended Resources (For You)")
-            popup.menu.add(0, 2, 1, "Clear Chat")
-            popup.setOnMenuItemClickListener { menuItem ->
-                when (menuItem.itemId) {
+            AnimationUtils.showAnchoredMenu(
+                context = requireContext(),
+                anchor = anchor,
+                items = listOf(
+                    AnchoredMenuItem(1, "Recommended Resources", R.drawable.ic_book),
+                    AnchoredMenuItem(2, "Clear Chat", R.drawable.ic_trash, isDestructive = true)
+                ),
+                alignEnd = true,
+                matchAnchorWidth = false
+            ) { menuItem ->
+                when (menuItem.id) {
                     1 -> findNavController().navigate(R.id.resourcesFragment)
                     2 -> viewModel.clearChat()
                 }
-                true
             }
-            popup.show()
         }
 
         btnAiMic.setOnClickListener {

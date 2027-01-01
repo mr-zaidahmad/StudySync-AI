@@ -18,8 +18,10 @@ import com.zaid.studysync.R
 import com.zaid.studysync.data.model.StudyRoom
 import com.zaid.studysync.ui.ai.AiAssistantFragment
 import com.zaid.studysync.ui.common.EmptyStateView
+import com.zaid.studysync.ui.common.SkeletonListView
 import com.zaid.studysync.ui.main.MainActivity
 import com.zaid.studysync.ui.session.RoomActivity
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.Constants
 import com.zaid.studysync.utils.PreferenceManager
 import com.zaid.studysync.utils.UiState
@@ -37,6 +39,7 @@ class HomeFragment : Fragment() {
     private lateinit var cardAskAi: View
     private lateinit var tvSeeAllRooms: TextView
     private lateinit var rvActiveRooms: RecyclerView
+    private lateinit var skeletonHomeRooms: SkeletonListView
     private lateinit var emptyHomeRooms: EmptyStateView
     private lateinit var adapter: ActiveRoomAdapter
 
@@ -60,7 +63,13 @@ class HomeFragment : Fragment() {
         cardAskAi = view.findViewById(R.id.cardAskAi)
         tvSeeAllRooms = view.findViewById(R.id.tvSeeAllRooms)
         rvActiveRooms = view.findViewById(R.id.rvActiveRooms)
+        skeletonHomeRooms = view.findViewById(R.id.skeletonHomeRooms)
         emptyHomeRooms = view.findViewById(R.id.emptyHomeRooms)
+
+        skeletonHomeRooms.configure(SkeletonListView.CardPreset.ACTIVE_ROOM, 3)
+        AnimationUtils.applyColoredShadow(cardCreateRoom, R.color.primary_indigo)
+        AnimationUtils.applyColoredShadow(cardJoinRoom, R.color.secondary_emerald)
+        AnimationUtils.applyColoredShadow(cardAskAi, R.color.accent_violet)
 
         updateGreetingFromName(PreferenceManager(requireContext()).getUserName())
 
@@ -140,14 +149,21 @@ class HomeFragment : Fragment() {
                     viewModel.activeRoomsState.collect { state ->
                         when (state) {
                             is UiState.Loading, is UiState.Idle -> {
-                                rvActiveRooms.visibility = View.GONE
-                                emptyHomeRooms.showLoading("Loading your study rooms...")
+                                AnimationUtils.crossFadeVisibility(
+                                    showView = skeletonHomeRooms,
+                                    rvActiveRooms,
+                                    emptyHomeRooms
+                                )
                             }
                             is UiState.Error -> {
-                                rvActiveRooms.visibility = View.GONE
                                 emptyHomeRooms.showError(
                                     message = state.message,
                                     onRetryClick = { viewModel.retry() }
+                                )
+                                AnimationUtils.crossFadeVisibility(
+                                    showView = emptyHomeRooms,
+                                    skeletonHomeRooms,
+                                    rvActiveRooms
                                 )
                             }
                             is UiState.Success -> {
@@ -166,9 +182,12 @@ class HomeFragment : Fragment() {
                                 if (uiItems.isEmpty()) {
                                     showEmptyState()
                                 } else {
-                                    emptyHomeRooms.hide()
-                                    rvActiveRooms.visibility = View.VISIBLE
                                     adapter.updateItems(uiItems)
+                                    AnimationUtils.crossFadeVisibility(
+                                        showView = rvActiveRooms,
+                                        skeletonHomeRooms,
+                                        emptyHomeRooms
+                                    )
                                 }
                             }
                         }
@@ -179,7 +198,6 @@ class HomeFragment : Fragment() {
     }
 
     private fun showEmptyState() {
-        rvActiveRooms.visibility = View.GONE
         emptyHomeRooms.showEmpty(
             iconResId = R.drawable.ic_layers,
             title = "No active rooms",
@@ -188,6 +206,11 @@ class HomeFragment : Fragment() {
             onActionClick = {
                 findNavController().navigate(R.id.action_home_to_createRoom)
             }
+        )
+        AnimationUtils.crossFadeVisibility(
+            showView = emptyHomeRooms,
+            skeletonHomeRooms,
+            rvActiveRooms
         )
     }
 }

@@ -17,20 +17,29 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.zaid.studysync.R
 import com.zaid.studysync.ui.common.EmptyStateView
+import com.zaid.studysync.ui.common.SkeletonListView
+import com.zaid.studysync.utils.AnimationUtils
 import com.zaid.studysync.utils.TimeFormatter
 import com.zaid.studysync.utils.UiState
+import com.zaid.studysync.utils.attachInputPolish
 import kotlinx.coroutines.launch
 
 class NotesFragment : Fragment() {
 
     private val viewModel: NotesViewModel by viewModels()
 
+    private lateinit var layoutNotesRoot: ViewGroup
+    private lateinit var btnToggleSearchNotes: View
     private lateinit var btnAddNote: View
+    private lateinit var layoutSearchNotes: View
     private lateinit var etSearchNotes: EditText
+    private lateinit var btnCloseSearchNotes: View
     private lateinit var rvNotes: RecyclerView
+    private lateinit var skeletonNotes: SkeletonListView
     private lateinit var emptyNotes: EmptyStateView
     private lateinit var adapter: NotesAdapter
 
+    private var isSearchExpanded = false
     private var notesList: List<NoteUiItem> = emptyList()
     private var currentState: UiState<*> = UiState.Loading
 
@@ -45,10 +54,18 @@ class NotesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        layoutNotesRoot = view.findViewById(R.id.layoutNotes)
+        btnToggleSearchNotes = view.findViewById(R.id.btnToggleSearchNotes)
         btnAddNote = view.findViewById(R.id.btnAddNote)
+        layoutSearchNotes = view.findViewById(R.id.layoutSearchNotes)
         etSearchNotes = view.findViewById(R.id.etSearchNotes)
+        btnCloseSearchNotes = view.findViewById(R.id.btnCloseSearchNotes)
         rvNotes = view.findViewById(R.id.rvNotes)
+        skeletonNotes = view.findViewById(R.id.skeletonNotes)
         emptyNotes = view.findViewById(R.id.emptyNotes)
+
+        skeletonNotes.configure(SkeletonListView.CardPreset.NOTE, 3)
+        etSearchNotes.attachInputPolish(layoutSearchNotes)
 
         adapter = NotesAdapter(emptyList()) { note ->
             val args = Bundle().apply {
@@ -68,6 +85,32 @@ class NotesFragment : Fragment() {
 
         btnAddNote.setOnClickListener {
             findNavController().navigate(R.id.action_notes_to_noteEditor)
+        }
+
+        btnToggleSearchNotes.setOnClickListener {
+            isSearchExpanded = !isSearchExpanded
+            AnimationUtils.toggleSearchBar(
+                sceneRoot = layoutNotesRoot,
+                searchContainer = layoutSearchNotes,
+                searchEditText = etSearchNotes,
+                expand = isSearchExpanded,
+                onClosed = { renderNotes() }
+            )
+        }
+
+        btnCloseSearchNotes.setOnClickListener {
+            if (etSearchNotes.text.isNotEmpty()) {
+                etSearchNotes.text.clear()
+            } else {
+                isSearchExpanded = false
+                AnimationUtils.toggleSearchBar(
+                    sceneRoot = layoutNotesRoot,
+                    searchContainer = layoutSearchNotes,
+                    searchEditText = etSearchNotes,
+                    expand = false,
+                    onClosed = { renderNotes() }
+                )
+            }
         }
 
         etSearchNotes.addTextChangedListener(object : TextWatcher {
@@ -110,15 +153,22 @@ class NotesFragment : Fragment() {
     private fun renderNotes() {
         when (val state = currentState) {
             is UiState.Loading, is UiState.Idle -> {
-                rvNotes.visibility = View.GONE
-                emptyNotes.showLoading("Loading your notes...")
+                AnimationUtils.crossFadeVisibility(
+                    showView = skeletonNotes,
+                    rvNotes,
+                    emptyNotes
+                )
                 return
             }
             is UiState.Error -> {
-                rvNotes.visibility = View.GONE
                 emptyNotes.showError(
                     message = state.message,
                     onRetryClick = { viewModel.retry() }
+                )
+                AnimationUtils.crossFadeVisibility(
+                    showView = emptyNotes,
+                    skeletonNotes,
+                    rvNotes
                 )
                 return
             }
@@ -136,7 +186,6 @@ class NotesFragment : Fragment() {
         adapter.updateItems(filtered)
 
         if (filtered.isEmpty()) {
-            rvNotes.visibility = View.GONE
             emptyNotes.showEmpty(
                 iconResId = R.drawable.ic_edit,
                 title = if (query.isEmpty()) "No notes yet" else "No matching notes",
@@ -150,9 +199,17 @@ class NotesFragment : Fragment() {
                     { findNavController().navigate(R.id.action_notes_to_noteEditor) }
                 } else null
             )
+            AnimationUtils.crossFadeVisibility(
+                showView = emptyNotes,
+                skeletonNotes,
+                rvNotes
+            )
         } else {
-            emptyNotes.hide()
-            rvNotes.visibility = View.VISIBLE
+            AnimationUtils.crossFadeVisibility(
+                showView = rvNotes,
+                skeletonNotes,
+                emptyNotes
+            )
         }
     }
 }
